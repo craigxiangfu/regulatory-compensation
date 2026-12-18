@@ -1,0 +1,166 @@
+{
+  "run_root": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/activity-selection",
+  "split_sha256": "2dd0151376540ddf9d35633d562b3e9431cbbcfd6e1bd6c266bfb9bcd0a3bf70",
+  "auditor_source_sha256": "f3449cbd9aa246506a62632d6aecbcd2b9ece03cc74f2dce9d4be5f33b74d249",
+  "checks": {
+    "raw_construct_ids_checked": 136280,
+    "raw_max_absolute_difference": 8.998878031629687e-18,
+    "complete_k562_quartets": 68026,
+    "dense_elements": 114,
+    "oriented_elements": 101,
+    "out_of_fold_candidates": 60267,
+    "prediction_rows_checked": 361602,
+    "maximum_saved_metric_discrepancy": 7.152546741759358e-07
+  },
+  "independent_recalculation": {
+    "model_restoration": {
+      "activity": 0.24327134319144172,
+      "aware": 0.22301272341356948,
+      "paired_difference": -0.02025861977787226,
+      "elements": 63,
+      "ci95_20000_replicates": [
+        -0.05089022240233564,
+        0.00931642605019845
+      ],
+      "crossed_seed_locus_ci95": [
+        -0.06398421241715979,
+        0.021733805173612876
+      ]
+    },
+    "model_disturbance": {
+      "activity": 0.41894417773996334,
+      "aware": 0.4295656199553664,
+      "paired_difference": 0.010621442215403077,
+      "elements": 63,
+      "ci95_20000_replicates": [
+        -0.024279688663429742,
+        0.05092603921002314
+      ],
+      "crossed_seed_locus_ci95": [
+        -0.03312705411271595,
+        0.05799560609903785
+      ]
+    },
+    "model_gap_closure": {
+      "activity": 0.42829295918701166,
+      "aware": 0.40162835000232705,
+      "paired_difference": -0.02666460918468463,
+      "elements": 63,
+      "ci95_20000_replicates": [
+        -0.058915019456757124,
+        0.0038556534679912214
+      ],
+      "crossed_seed_locus_ci95": [
+        -0.07048983319138968,
+        0.014883475720863027
+      ]
+    },
+    "interaction_mae": {
+      "activity": 0.28687096218214875,
+      "aware": 0.2865142303392285,
+      "paired_difference": -0.00035673184292015815,
+      "elements": 101,
+      "ci95_20000_replicates": [
+        -0.0014231264242867304,
+        0.0007203220308369975
+      ],
+      "crossed_seed_locus_ci95": [
+        -0.0017542796576365638,
+        0.001095274599461559
+      ]
+    }
+  },
+  "element_macro_diagnostics": {
+    "activity": {
+      "activity": {
+        "mae": 0.8735298704246833,
+        "r2": -3.433786023796871,
+        "spearman": 0.6058469761489264,
+        "predicted_sd": 0.4384904529883772,
+        "measured_sd": 0.7227836705941275
+      },
+      "high_effect": {
+        "mae": 0.3017086284287254,
+        "r2": 0.17047307631685102,
+        "spearman": 0.5025266094283309,
+        "predicted_sd": 0.3344653648717696,
+        "measured_sd": 0.5215819805724291
+      },
+      "low_effect": {
+        "mae": 0.2925841422629001,
+        "r2": 0.0755820030221346,
+        "spearman": 0.4561174831531467,
+        "predicted_sd": 0.3117708361161325,
+        "measured_sd": 0.46170019480727187
+      },
+      "interaction": {
+        "mae": 0.2868709621821487,
+        "r2": -0.247547569923176,
+        "spearman": 0.141914683669851,
+        "predicted_sd": 0.11493177910702138,
+        "measured_sd": 0.36622896869295907
+      },
+      "utility": {
+        "mae": 0.46163926348628204,
+        "r2": -0.21016279659153592,
+        "spearman": 0.3360991457523252,
+        "predicted_sd": 0.5172414561392735,
+        "measured_sd": 0.7066693266964474
+      },
+      "parent_gap": {
+        "mean_prediction": 0.43965004760735105,
+        "mean_measurement": 0.9158738486615098,
+        "mae": 0.6340282426321053,
+        "sign_agreement": 0.801980198019802,
+        "eligible_positive_prediction_fraction": 0.91005291005291
+      },
+      "median_candidates_tied_with_best_at_1e-6": 1.0
+    },
+    "aware": {
+      "activity": {
+        "mae": 0.8792677296407683,
+        "r2": -3.512329594074335,
+        "spearman": 0.6056161354785392,
+        "predicted_sd": 0.4490263632158016,
+        "measured_sd": 0.7227836705941275
+      },
+      "high_effect": {
+        "mae": 0.3024457928906907,
+        "r2": 0.16089100991221983,
+        "spearman": 0.5037321878878871,
+        "predicted_sd": 0.3438901444452868,
+        "measured_sd": 0.5215819805724291
+      },
+      "low_effect": {
+        "mae": 0.29287825351373103,
+        "r2": 0.06691943724264487,
+        "spearman": 0.45796047683526764,
+        "predicted_sd": 0.31747087109555244,
+        "measured_sd": 0.46170019480727187
+      },
+      "interaction": {
+        "mae": 0.28651423033922857,
+        "r2": -0.24502211516070352,
+        "spearman": 0.1464717325460759,
+        "predicted_sd": 0.1183741418593501,
+        "measured_sd": 0.36622896869295907
+      },
+      "utility": {
+        "mae": 0.460542240040971,
+        "r2": -0.22030416195038896,
+        "spearman": 0.33649705229203636,
+        "predicted_sd": 0.5264359592228778,
+        "measured_sd": 0.7066693266964474
+      },
+      "parent_gap": {
+        "mean_prediction": 0.4484202000911873,
+        "mean_measurement": 0.9158738486615098,
+        "mae": 0.630304246975352,
+        "sign_agreement": 0.801980198019802,
+        "eligible_positive_prediction_fraction": 0.9259259259259259
+      },
+      "median_candidates_tied_with_best_at_1e-6": 1.0
+    }
+  },
+  "interpretation": "Locus intervals condition on fitted models. The crossed sensitivity also resamples the three fitted seeds. Neither refits models or propagates measurement error; three seeds give limited information about optimization variability."
+}

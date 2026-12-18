@@ -1,0 +1,448 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.62in]{geometry}
+\usepackage{amsmath}
+\usepackage[scaled=1.01]{newtxtext}
+\usepackage{newtxmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\usepackage{multicol}
+\usepackage{titlesec}
+
+% === PUBLIC REPOSITORY & DATA HUB LINKS ===
+\newcommand{\CodeRepoURL}{https://github.com/craigxiangfu/regulatory-compensation}
+\newcommand{\DataHubURL}{https://huggingface.co/datasets/craigxiangfu/regulatory-compensation}
+
+\hypersetup{
+  pdftitle={Evaluating Interaction- and Decision-Aware Convolutional Neural Networks for Background-Specific Regulatory Compensation},
+  pdfauthor={Xiang Fu},
+  pdfsubject={COMS W4762 Final Report}
+}
+
+\captionsetup{font=small,labelfont=bf,skip=2.5pt}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.88}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+\setlength{\parskip}{0.06em}
+\setlength{\bibsep}{1pt plus 0.2ex}
+\setlength{\textfloatsep}{4pt plus 1.2pt minus 1.2pt}
+\setlength{\intextsep}{4pt plus 1.2pt minus 1.2pt}
+\renewcommand{\arraystretch}{1.01}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.55em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.45em}{}
+\titlespacing*{\section}{0pt}{0.58ex plus .18ex}{0.16ex}
+\titlespacing*{\subsection}{0pt}{0.40ex plus .12ex}{0.10ex}
+\emergencystretch=1.2em
+\clubpenalty=10000
+\widowpenalty=10000
+\brokenpenalty=10000
+
+\begin{document}
+
+% NeurIPS-style title block
+\noindent\rule{\linewidth}{1.5pt}\vspace{1.5pt}
+\begin{center}
+{\Large\bfseries Evaluating Interaction- and Decision-Aware Convolutional Neural Networks\\[0.5pt]
+for Background-Specific Regulatory Compensation}\\[2pt]
+{\normalsize\bfseries Xiang Fu} \quad\textbullet\quad {\normalsize Department of Computer Science, Columbia University}\\[0.5pt]
+{\small \texttt{xiang.fu@columbia.edu} \quad\textbullet\quad COMS W4762, Machine Learning for Functional Genomics}
+\end{center}
+\vspace{-4pt}\noindent\rule{\linewidth}{0.7pt}\vspace{1pt}
+
+\begin{center}
+{\normalsize\bfseries Abstract}
+\end{center}
+\vspace{-5pt}
+\noindent
+Deep sequence models predict enhancer activity accurately, yet designing edits that repair a weakened allele without disturbing the intact allele remains hard.
+We compare activity regression against interaction-aware, preference-ranking, and signal-filtered contrast losses in a decontaminated Malinois convolutional neural network (CNN).
+We test all losses across five locus-grouped folds on paired massively parallel reporter assay (MPRA) enhancers in K562, HepG2, and 14 unseen multi-background haplotypes.
+Three-cell multi-task pretraining drives nearly all usable gains, lifting K562 restoration sixfold over single-cell pretraining and outperforming additive and global-epistasis baselines.
+In contrast, specialized interaction and ranking losses yield no reliable gain over activity regression within $\pm 0.10$ $\log_2$ units in either cell type.
+Pretraining already captures local motif epistasis within 10 base pairs (bp), whereas distal pairs collapse into assay noise.
+Confidence-gated abstention therefore surpasses doing nothing in K562 and reaches breakeven in HepG2.
+On multi-background reserved elements, nearby haplotype variants disrupt this local epistasis.
+
+\section{Introduction}
+
+Most complex-trait variants lie in noncoding enhancers and act heterozygously, weakening expression from one allele while leaving the intact copy functional.
+Therapeutic base editing therefore requires more than generic activation: an edit must repair the weakened allele while sparing the intact allele, since perturbing a healthy copy risks dosage toxicity or ectopic expression.
+Because protospacer-adjacent motif limits or bystander edits often block direct reversion of the pathogenic base, nearby compensatory single-base edits offer a practical alternative when they act selectively on the weakened background.
+
+\begin{figure}[b!]
+\centering
+\includegraphics[width=\linewidth]{final_figures/fig1_workflow.pdf}
+\caption{\textbf{Pretraining quality and confidence gating outweigh loss design for regulatory compensation.} (a) Proximal compensatory edits ($\le 10$ bp) disrupt a de novo GFI1/GFI1B repressor to repair weak allele $L$ while sparing intact allele $H$, whereas distal activators disturb $H$. (b) K562 net utility (63 loci) for the single-cell K562 encoder (v1), three-cell multi-task encoder (v2) across activity-only, interaction-aware (Aware), and resolved-15\% contrast (Res15) arms, and confidence gating ($\hat{U}\ge 0.15$).}
+\label{fig:workflow}
+\end{figure}
+
+On chromosome 7 (\texttt{chr7:139.88M}), for example, a $\text{T}\!\to\!\text{C}$ variant creates a match to the GFI1/GFI1B repressor motif (\texttt{AATCACAG}) and lowers activity by three $\log_2$ units.
+A distal activator lifts both alleles, whereas true compensation disrupts the repressor while sparing the intact allele (Figure~\ref{fig:workflow}a).
+Prior work lays strong groundwork for this problem.
+\citet{gosai2024} trained the Malinois CNN on bulk MPRA enhancers across human K562, HepG2, and SKNSH cell lines to design cell-type-specific sequences, \citet{schreiber2020} optimized edits by gradient-based design, \citet{whalen2023} dissected motif epistasis in human accelerated enhancers, and \citet{drusinsky2026} showed that sequence models struggle on personal-genome variant effects.
+\citet{siraj2026} then measured paired-background saturation-mutagenesis MPRA maps across both alleles of trait variants, while \citet{donti2017} and \citet{brookes2023} studied task-aligned and contrastive losses for downstream optimization and global epistasis \citep{otwinowski2018,tareen2022}.
+However, explicit contrast losses may add little over activity regression once pretrained representations are strong and most interactions lie inside assay noise.
+
+We compare supervision objectives systematically on the paired-background MPRA maps of \citet{siraj2026} (\href{https://doi.org/10.5281/zenodo.15297965}{Zenodo archive}).
+Each non-focal edit $m$ measures intact parent $y_H$, weakened parent $y_L$, and edited backgrounds ($y_{Hm}, y_{Lm}$), defining effects $\Delta_H=y_{Hm}-y_H$ and $\Delta_L=y_{Lm}-y_L$, interaction $I=\Delta_L-\Delta_H$, gap $D=y_H-y_L$, \textit{restoration} $R=1-|y_{Lm}-y_H|/D$, \textit{disturbance} $C=|\Delta_H|$, and \textit{net utility} $U=D\,R-\gamma C$ at $\gamma=1$ (no edit scores $0$).
+Holding a decontaminated Malinois CNN \citep{gosai2024} fixed across five folds isolates supervision effects without claiming direct transfer from episomal edits to endogenous chromatin.
+We ask: (\textit{RQ1}) do interaction and preference losses outperform activity regression once pretraining is strong? (\textit{RQ2}) how much gain comes from pretraining versus additive filtering, global epistasis, or abstention? (\textit{RQ3}) what sequence mechanism explains both gains and multi-variant breakdowns?
+
+\section{Data and Methods}
+
+\subsection{Dataset, Eligibility, and Equivalence Margin}
+
+The \citet{siraj2026} K562 archive holds 68{,}026 complete non-focal quartets across 114 elements with all four marginal standard errors (SEs).
+Joining to the independent original MPRA screen orients 101 elements ($x_H$ versus $x_L$) and yields 60{,}267 candidates (median 597 per element), leaving 13 elements unmatched.
+Parent gaps span a wide range (median $D=0.635$ $\log_2$ units, interquartile range $[0.156,1.40]$), and 63 loci meet restoration eligibility ($D\ge 0.25$ and $D > 1.96\,(\text{SE}_H+\text{SE}_L)$).
+We split these 101 loci into five non-overlapping genomic folds and reserve 14 multi-background designs outside all training and tuning.
+Edit effects correlate across backgrounds (Pearson $r=0.657$), and propagating all four SEs yields a median interaction SE of $0.223$ $\log_2$ units, placing 84.7\% of measured interactions within $1.96$ SE of zero (Figure~\ref{fig:encoder}a).
+We set the biological equivalence margin at $\pm 0.10$ $\log_2$ units (16\% of the median gap): two arms are equivalent when their paired 95\% whole-locus bootstrap confidence interval (CI, 20{,}000 draws) lies inside $[-0.10,+0.10]$, checked alongside crossed seed-and-locus CIs.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\linewidth]{final_figures/fig2_data_and_encoder.pdf}
+\caption{\textbf{Three-cell pretraining overcomes assay noise and global epistasis.} (a) Measured interaction $I$ (60{,}267 quartets) vs.\ four-state measurement noise. (b) Validation $R^2$ and zero-shot Spearman $\rho$ (101 K562 loci) for the single-cell K562 encoder (v1) vs.\ three-cell multi-task encoder (v2). (c) K562 net utility (95\% CIs) and restoration across 63 loci ($\gamma=1$) for v1, v2 additive zero-interaction (Zero-$I$) and global-epistasis baselines, v2 zero-shot and frozen-trunk models, and fine-tuned v2 activity-only (Act), aware (Aw), and resolved-15\% contrast (Res15) arms.}
+\label{fig:encoder}
+\end{figure}
+
+\subsection{Decontaminated Pretraining, Baselines, and Supervision Arms}
+
+All neural models share the Malinois CNN \citep{gosai2024} on 600-bp inputs, never initialized from public weights (parity in Appendix~B).
+We train two encoders from scratch on the decontaminated \citet{gosai2024} library after removing all 114 dense and 14 reserved elements, their 100-kilobase (kb) flanks, and sequences with $\ge 95\%$ identity over $\ge 180$ bp, leaving 608{,}234 training and 61{,}316 chromosomes 7 and 13 validation sequences (Appendix~A).
+We compare single-cell K562 pretraining (v1, epoch 8) against three-cell multi-task pretraining (v2: K562, HepG2, SKNSH, masked L1 plus Kullback-Leibler [KL] loss, epoch 26, Appendix~B, Table~\ref{tab:enc_diag}).
+Three five-fold v2 baselines separate additive filtering, saturation, and sequence epistasis: the \textit{Zero-$I$ additive} baseline averages each arm's predicted effects ($\hat{I}\equiv 0$, uniform tie integration), \textit{global epistasis} fits a monotone curve $g(\cdot)$ (isotonic or smooth $\tanh$) on frozen v2 additive states \citep{otwinowski2018,tareen2022}, and the \textit{frozen trunk probe} fits an $L_2$-regularized ridge readout on the frozen 1{,}000-dimensional trunk.
+
+We fine-tune each arm across five folds and three seeds (4762--4764) using AdamW, frozen BatchNorm, zero dropout, reverse-complement averaging, and minibatches of eight loci with eight uniform candidate edits per locus (Appendix~B).
+All arms share the sampling stream, validation-utility checkpoint selection (activity-loss as sensitivity), and top-five nomination rule.
+Activity-only fits all four quartet activities with smooth L1 loss, while aware adds unbiased edit-effect ($\lambda_\Delta=0.5$), interaction ($\lambda_I=0.5$), and preference ($\lambda_{\text{rank}}=0.25$) losses verified to $<10^{-5}$ gradient error.
+On folds 0 and 1 development partitions alone, we compared inverse-variance weighting (aware-invvar) against restricting contrast losses to the 15.3\% resolved quartets ($|I|>1.96\,\text{SE}_I$, aware-resolved15), promoting aware-resolved15 after it led validation utility and interaction $\rho$ (Table~\ref{tab:dev_loss}).
+All 90 task checkpoints were hashed before outer-test or reserved scoring.
+
+We run four locked evaluations plus mechanistic probes.
+Nested $\gamma$ calibration selects $\gamma_{\text{nom}}$ from $0$, $0.125$, $0.25$, $0.5$, $1$, $2$, $4$, and $8$ on each validation fold for $\gamma_{\text{eval}}=1$ (ties toward 1, then smaller $\gamma$), and locks one global $\gamma^*$ per arm for reserved confirmation.
+\textit{Selective abstention} applies up to five edits with $\hat{U}\ge \tau$ (abstained slots score $0$), tuning $\tau^*$ on validation folds over always-edit and $[0,1.5]$.
+Locked confirmation scores the 14 reserved elements (12 oriented, 10 eligible across 18 backgrounds, 8 transport loci) once per frozen encoder under a write-once lock.
+For cross-cell replication, we extract branch 1 (HepG2) from the same v2 checkpoint (exact $0.0$ parity) and run the matched five-fold protocol (seed 4762) on 101 HepG2-oriented loci (65 eligible, 16 flipped vs.\ K562 overall, 8 among eligible).
+We then stratify interaction $\rho$ by focal distance and compute reverse-complement saliency ($\nabla_x\hat{y}\cdot x$) on unseen outer-fold loci.
+
+\section{Results}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\linewidth]{final_figures/fig3_equivalence_and_nested_gamma.pdf}
+\caption{\textbf{Supervision arms match across cells, while confidence gating exceeds no edit.} (a) Paired utility contrasts (whole-locus [Locus] and crossed [Cross] 95\% CIs) among activity-only (Act), interaction-aware (Aw), and resolved-15\% contrast (R15) arms on K562 (63 loci) and HepG2 (65 loci) for single-cell K562 (v1, top row) and three-cell multi-task (v2, all other rows) encoders under fixed $\gamma=1$ (fix) and nested $\gamma$ (nest), all inside $\pm 0.10$. (b) Nested $\gamma$ shift relative to $\gamma=1$. (c) Selective abstention ($\hat{U}\ge\tau$, abstain $=0$): K562 stars mark locked $\tau^*=0.15$ (all CIs $>0$), and plum diamonds show the HepG2 activity lift to breakeven ($\tau^*=0.25$).}
+\label{fig:nested}
+\end{figure}
+
+\subsection{Three-Cell Pretraining and the Epistasis Hierarchy}
+
+Three-cell multi-task pretraining (v2) removes the representation bottleneck of the single-cell K562 encoder (v1) (Figure~\ref{fig:encoder}b, Table~\ref{tab:enc_diag}).
+Upstream validation $R^2$ rises sharply in K562 and matches that accuracy in HepG2 and SKNSH.
+Weight norms also stabilize, and train-versus-evaluation shift vanishes.
+These features transfer zero-shot to the 101 unseen K562 enhancers, raising interaction correlation and lifting restoration to nearly one quarter of the parent gap.
+
+Fine-tuning on v2 brings every arm to breakeven with no edit across the 63 eligible K562 loci (Figure~\ref{fig:encoder}c, Table~\ref{tab:main_app}).
+Mean restoration increases sixfold over single-cell v1 to roughly $25\%$, raising utility by $+0.44$ $\log_2$ units.
+Every v2 arm outperforms random editing, single-cell v1, and generic low-background activation, and nearly doubles reliable sign-reversal accuracy.
+
+How much of this lift reflects genuine sequence epistasis?
+Matched five-fold baselines on v2 separate the gain into four tiers (Figure~\ref{fig:encoder}c, Table~\ref{tab:mech_app}).
+The additive zero-interaction baseline (Zero-$I$) captures just over half of the gain over random editing by avoiding edits harmful to both alleles.
+Monotone global epistasis adds only a small extra lift.
+Restoring sequence context through the frozen 1{,}000-dimensional trunk probe or activity fine-tuning yields a clear specific-epistasis gain over both baselines.
+End-to-end fine-tuning adds little beyond the frozen trunk, so upstream pretraining supplies nearly all usable epistasis features before fine-tuning starts.
+
+\subsection{Cross-Cell Arm Equivalence, Calibration, and Selective Abstention}
+
+Once the three-cell encoder (v2) is well pretrained, explicit interaction and preference losses do not outperform activity regression (Figure~\ref{fig:nested}a, Tables~\ref{tab:main_app} and~\ref{tab:hepg2_app}).
+On K562, both the interaction-aware arm and the resolved-15\% contrast arm (aware-resolved15, hereafter Res15) match activity-only strictly inside $\pm 0.10$ under locus and crossed bootstraps.
+Restricting contrast losses to the 15.3\% resolved quartets also does not separate Res15 from activity-only.
+We observe the same $\pm 0.10$ equivalence across all fixed- and nested-$\gamma$ contrasts on HepG2 (65 loci, Table~\ref{tab:hepg2_app}).
+
+Disturbance calibration, however, differs across cell types (Figure~\ref{fig:nested}b).
+Clean v2 is already calibrated at $\gamma=1$ on K562, so nested $\gamma$ shifts utility very little.
+On HepG2, unconditional editing scores negative because cell-specific enhancers raise disturbance and invert polarity on K562-flipped loci.
+Lowering disturbance weight via nested $\gamma$ recovers a clear lift on HepG2 without crossing zero (Table~\ref{tab:hepg2_app}).
+
+Can a model outperform doing nothing when it abstains on uncertain loci?
+Validation-locked confidence abstention confirms that it can in K562 and eliminates negative utility in HepG2 (Figure~\ref{fig:nested}c, Table~\ref{tab:abst_app}).
+Locking $\tau^*=0.15$ retains roughly half of K562 edit slots and lifts every v2 arm strictly above zero with all 95\% CIs positive.
+Per-fold nested thresholds match these gains while preserving equivalence and outperforming proximal-only abstention.
+Tightening $\tau$ concentrates edits on the top 6\% of slots with high per-edit utility, while nested abstention in HepG2 brings all arms back to breakeven.
+
+\subsection{Local Motif Epistasis and Per-Base Saliency}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\linewidth]{final_figures/fig4_mechanistic_saliency.pdf}
+\caption{\textbf{Three-cell pretraining (v2) learns proximal motif epistasis ($\le 10$ bp) across both cell types.} (a) Interaction Spearman $\rho$ (95\% CIs) vs.\ distance from the focal variant for activity-only (Act), aware (Aw), and resolved-15\% contrast (R15) arms across K562 (101 loci), HepG2 (101 loci), and reserved designs (12 loci). (b) Base saliency ($\nabla_x\hat{y}\cdot x$) on fold-1 \texttt{7:139875230:C:T:wC} above measured peak utility ($\text{Obs max } U$). Shading marks an upstream ETS-family activator motif (\texttt{CTTCCT}) and a de novo GFI1/GFI1B repressor motif (\texttt{AATCACAG}) broken by v2 picks at positions 98--99.}
+\label{fig:mech}
+\end{figure}
+
+Why do all three supervision arms match across both cell types, and why must a model abstain on half its slots to exceed no edit?
+Stratifying predictions by focal distance explains both findings (Figure~\ref{fig:mech}a, Table~\ref{tab:mech_app}).
+Within $1$--$5$ bp (the same transcription-factor motif), interaction correlation is strong in K562, replicates in HepG2, and rises higher on reserved designs.
+Correlation stays high inside $10$ bp, which draws nearly half of K562 picks from one tenth of candidates.
+Past $10$ bp, interaction correlation collapses toward noise with compressed variance.
+All three arms overlap in every bin, and development sweeps raising contrast weights or restricting loss to proximal edits never outperformed activity-only (Table~\ref{tab:dev_loss}).
+Thus, activity regression already extracts pretrained motif epistasis, while the remaining $90\%$ of distal pairs carry too little signal to reward contrast losses or unconditional editing.
+
+Per-base saliency above measured utility illustrates this mechanism directly (Figure~\ref{fig:mech}b).
+On fold-1 \path{7:139875230:C:T:wC}, intact allele $H$ relies on an upstream motif matching the ETS activator family (\texttt{CTTCCT}, reverse complement \texttt{AGGAAG}, positions 89--94), where mutations score negative utility (red strip).
+The focal $100\,\text{T}\!\to\!\text{C}$ variant creates a match to the canonical hematopoietic GFI1/GFI1B repressor motif (\texttt{AATCACAG}, core \texttt{AATC}, positions 97--104).
+This de novo site opens a sharp low-allele saliency trough aligned with positive measured utility (green strip).
+Clean v2 places all five picks at positions 98--99 inside \texttt{AATC}, breaking GFI1/GFI1B repression while sparing $H$ and nearing the oracle ceiling (Table~\ref{tab:mech_app}).
+Conversely, on saturating enhancers like \path{20:61464184:C:T:wC}, v2 picks distal activators 14--54 bp away, explaining why confidence gating outperforms a purely proximal rule.
+
+\subsection{Locked Multi-Background Confirmation and Variant Interference}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\linewidth]{final_figures/fig5_reserved_confirmation.pdf}
+\caption{\textbf{Activity-only leads on 14 reserved designs, while nearby variants disrupt epistasis.} (a) Reserved net utility ($n=10$ loci, 95\% CIs) for single-cell K562 (v1), three-cell multi-task (v2) activity-only (Act), aware (Aw), and resolved-15\% contrast (Res15/R15) arms, locked $\gamma^*=0.5$, and K562-locked abstention ($\tau^*=0.15$). (b) Paired contrasts ($\gamma=1$) vs.\ random (Rand), between arms, and under cross-background transport (Tr, with ZS denoting zero-shot, $n=8$). (c) Exploratory epistasis gain (Full minus additive zero-interaction [Zero-$I$] baseline) vs.\ spacing ($n=10$): 10/10 split at 13 bp treated as a hypothesis (Fisher $p=0.0048$).}
+\label{fig:reserved}
+\end{figure}
+
+How do sequence CNNs behave on unseen enhancers carrying multiple background variants?
+On the 12 oriented reserved designs, clean v2 achieves even stronger edit-effect and interaction correlations than on dense K562.
+Across the 10 eligible loci, activity-only leads all arms (Figure~\ref{fig:reserved}a,b, Table~\ref{tab:res_app}).
+Activity-only exceeds random editing, single-cell v1, and zero-shot v2, while both contrast arms trail activity-only and cross-background transport lowers utility slightly.
+
+Picking edits unconditionally from noisy sequence predictions still does worse than doing nothing.
+Every arm scores negative on reserved loci because disturbance exceeds gap closure (Table~\ref{tab:res_app}).
+Decomposing utility against the Zero-$I$ additive baseline shows why: additive filtering transfers identically from K562 to reserved designs, whereas epistasis gain turns negative (Table~\ref{tab:mech_app}).
+Ordering the 10 loci by focal-to-background spacing reveals a split matching our $10$-bp motif scale (Figure~\ref{fig:reserved}c).
+Epistasis gain stays positive on all six loci separated by at least 14 bp.
+It turns negative on all four loci at 5--13 bp, where nearby variants disrupt motif context and invert polarity (for example \texttt{chr5:95.16M}).
+Because this 13-bp threshold rests on only 10 reserved loci, we treat it as an exploratory hypothesis rather than an established cutoff.
+Still, K562's locked confidence gate ($\tau^*=0.15$, zero reserved tuning) cuts coverage by two-thirds and recovers most of the loss, nearing breakeven at $\ge 14$ bp (Tables~\ref{tab:abst_app} and~\ref{tab:mech_app}).
+
+\section{Discussion}
+
+Regarding \textit{RQ1} and \textit{RQ2}, upstream representation quality and confidence gating outweigh specialized losses in sequence CNNs.
+Once three-cell pretraining resolves local syntax, activity regression already extracts the recoverable epistatic signal, leaving contrast losses equivalent across K562 and HepG2.
+This agrees with task-aligned learning \citep{donti2017,brookes2023}: contrast losses add little once pretrained features encode motif grammar, and fitting noisy differences may raise disturbance on multi-variant haplotypes.
+
+Taken together, one local-motif mechanism answers \textit{RQ3}.
+Multi-task pretraining learns cis-regulatory grammar inside roughly $10$ bp, surpassing additive and global-epistasis baselines \citep{otwinowski2018,tareen2022} by dismantling repressors such as GFI1/GFI1B or tuning overlapping sites \citep{whalen2023}.
+However, that locality sets two limits: roughly $90\%$ of candidates lie past $10$ bp where predicted interactions fade into noise, so abstention withholds uncertain edit slots, while nearby variants appear to disrupt motif context even as additive filtering transfers.
+
+Holding architecture and data fixed makes our comparison systematic yet narrows generalizability.
+All data come from episomal MPRAs rather than endogenous chromatin, HepG2 used one seed, our 13-bp split rests on 10 reserved loci and remains a hypothesis, and we tested single-base edits only.
+Our results should therefore not be read as showing that sequence models support unconditional therapeutic editing, or that contrast losses could never help under cleaner assays or richer architectures.
+Rather, on current episomal benchmarks, pretraining scale and calibrated abstention provide far more dependable gains than specialized pairwise losses.
+Future work could test long-range attention past $10$ bp, check our 13-bp hypothesis on larger multi-variant libraries, and validate confidence-gated shortlisting in chromatin-integrated reporters.
+Code and unit tests are on \href{\CodeRepoURL}{GitHub}, and processed datasets, splits, and v2 checkpoints are on \href{\DataHubURL}{Hugging Face}.
+
+\clearpage
+{\small
+\setlength{\columnsep}{12pt}
+\begin{multicols}{2}
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{multicols}
+}
+
+\vspace{2pt}
+\appendix
+\section{Raw Archive Audit, Decontamination, and Independent Rescoring}
+
+Every reported number traces back to checksum-verified raw archives and independent rescoring.
+All experiments derive from the \citet{siraj2026} saturation archive (\path{data_satmut.zip}, MD5 prefix \texttt{0043848d}) and the \citet{gosai2024} upstream table (\path{Table_S2__MPRA_dataset.txt}).
+An independent verifier checked all 136{,}280 raw construct measurements (maximum discrepancy $9.0\times 10^{-18}$), all 68{,}026 complete K562 quartets, the frozen five-fold locus manifest (\texttt{k562-splits.json}, 101 oriented elements, 60{,}267 candidates, 63 eligible loci), and all 14 reserved designs.
+
+Decontamination for three-cell pretraining (\texttt{upstream\_data\_v2.py}) excluded 20{,}952 rows within 100 kb of the 128 dense and reserved elements.
+Sequence homology screening removed 14 additional sequences at $\ge 95\%$ ungapped identity over $\ge 180$ bp in either orientation, and cross-partition filtering removed 3{,}528 training sequences related to chromosomes 7 and 13 validation sequences.
+The resulting dataset retained 608{,}234 training and 61{,}316 validation sequences across K562, HepG2, and SKNSH (SHA-256 prefix \texttt{6f848283...0e5cf}), reproducing exact sequence identities, partition assignments, and K562 labels ($\text{max diff}=0.0$) of the independently rejoined single-cell dataset.
+
+Every task checkpoint across 15 (seed, fold) blocks and three arms (90 checkpoints total) was hashed in \path{pre-evaluation-checkpoints.json} before outer-test or reserved scoring.
+An independent rescoring module (\path{audit_results.py}) re-read all 361{,}602 primary (utility-selected) and 361{,}602 sensitivity (activity-selected) outer-test prediction rows, reproducing all stored metrics within $1.05\times 10^{-6}$ (float32 versus float64).
+All 112 files in \path{results/clean-encoder-v2-2026-12-05/}, all mechanistic and extension outputs in \path{results/mechanistic-and-extensions-2026-12-05/}, all abstention and HepG2 replication outputs in \path{results/abstention-and-hepg2-2026-12-06/}, and all 16 immutable historical archives carry verified \texttt{SHA256SUMS}.
+
+\section{Training Hyperparameters, Architecture Parity, and Unit Tests}
+
+Single-cell K562 pretraining (v1) ran 12 epochs with smooth L1 loss, AdamW, and batch size 128 (selecting epoch 8).
+Three-cell multi-task pretraining (v2: K562, HepG2, SKNSH) ran 28 epochs with batch size 1024, coupled L2 Adam with published hyperparameters, cosine decay, reverse-complement augmentation, and masked L1 plus KL loss ($\alpha=1,\beta=5$, selecting epoch 26).
+Task fine-tuning ran one sweep with AdamW (learning rates $3\times 10^{-5}$ and $10^{-4}$, cosine decay to 10\%, weight decay $0.01$, zero dropout, frozen BatchNorm statistics, reverse-complement averaging, temperature $0.5$ for preference loss).
+
+Loading published Malinois weights into \texttt{MalinoisK562} reproduced released outputs within $4.8\times 10^{-7}$ on CPU and $4.3\times 10^{-6}$ on Apple Silicon Metal Performance Shaders (MPS), and extracting branch 0 (K562) and branch 1 (HepG2) from \texttt{multitask-epoch-26.pt} matched multi-task heads to $0.0$.
+Three controls prevented biased contrast estimates: shared quartet dropout (eliminating spurious root-mean-square [RMS] interaction $0.17$--$0.20$), uniform within-locus preference sampling, and strict within-locus pair pooling.
+All 59 automated unit tests (\texttt{tests/}, 17 modules) pass, verifying gradient unbiasedness to $<10^{-5}$ for \texttt{aware}, \texttt{aware\_invvar}, and \texttt{aware\_resolved15}, frozen-BatchNorm determinism, reverse-complement symmetry, nested-$\gamma$ tie-breaking, $\pm 0.10$ equivalence logic, and recovery of planted synthetic edits (restoration $0.90$, disturbance $0.05$).
+
+\clearpage
+\small
+\section{Complete Numeric Tables, Diagnostics, and Development Extensions}
+
+\begin{table}[h!]
+\vspace{-4pt}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Held-out K562 comparison across 63 eligible loci (101 loci for interaction Spearman $\rho$), averaging three paired seeds per locus. Brackets show 95\% locus bootstrap CIs. Paired fixed-$\gamma$ contrasts are $+0.010$ $[-0.035,+0.054]$ (aware minus activity), $+0.009$ $[-0.027,+0.044]$ (Res15 minus activity), and $-0.001$ (Res15 minus aware), all strictly inside $\pm 0.10$ $\log_2$ units.}
+\label{tab:main_app}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Model and policy & Restoration (\%) & Disturbance ($\log_2$) & Net utility ($\log_2$) & Int.\ $\rho$ \\
+\midrule
+No edit / Random edit & $0.0$ / $-9.19$ & $0.000$ / $0.381$ & $0.000$ / $-0.454$ $[-0.517,-0.393]$ & -- \\
+v1 Activity / Aware ($\gamma=1$) & $4.42$ / $3.71$ & $0.514$ / $0.506$ & $-0.421$ / $-0.412$ & $0.054$ / $0.057$ \\
+\midrule
+v2 Zero-$I$ additive (uniform ties) & $5.4$ & $0.261$ & $-0.192$ $[-0.248,-0.141]$ & $0.000$ \\
+v2 Global epistasis (smooth / isotonic) & $14.1$ / $12.7$ & $0.381$ / $0.366$ & $-0.155$ / $-0.134$ & $0.027$ / $0.017$ \\
+v2 Zero-shot / Frozen 1000-D probe & $22.5$ / $23.2$ & $0.421$ / $0.414$ & $-0.022$ / $-0.014$ & $0.153$ / $0.152$ \\
+\midrule
+v2 Activity-only (fixed $\gamma=1$) & $25.0$ & $0.415$ & $+0.018$ $[-0.130,+0.179]$ & $0.149$ \\
+v2 Aware (fixed $\gamma=1$) & $25.7$ & $0.411$ & $+0.028$ $[-0.122,+0.191]$ & $0.146$ \\
+v2 Aware-resolved15 (fixed $\gamma=1$) & $25.2$ & $0.398$ & $+0.027$ $[-0.118,+0.185]$ & $0.151$ \\
+v2 Act / Aware / Res15 (nested $\gamma$) & $26.4$/$28.2$/$26.6$ & $0.440$/$0.431$/$0.413$ & $+0.016$/$+0.037$/$+0.035$ & $0.149$/$0.146$/$0.151$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[h!]
+\vspace{-4pt}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Single locked evaluation on the 14 reserved multi-background elements ($n=10$ eligible loci, $n=12$ oriented designs for interaction $\rho$). Locked global weights $\gamma^*$ were $0.5$ (activity, aware-resolved15) and $1.0$ (aware). Paired arm contrasts at $\gamma=1$ were $-0.048$ (aware minus activity) and $-0.070$ (Res15 minus activity).}
+\label{tab:res_app}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Policy (same-background, $n=10$) & Rest.\ (\%) & Dist.\ ($\log_2$) & Utility ($\log_2$) & Minus random [95\% CI] & Int.\ $\rho$ \\
+\midrule
+No edit / Random & $0.0$ / $-11.5$ & $0.000$ / $0.416$ & $0.000$ / $-0.515$ & $+0.515$ / $0.000$ & -- \\
+v1 Activity / Aware ($\gamma=1$) & $2.1$ / $6.2$ & $0.515$ / $0.485$ & $-0.495$ / $-0.445$ & $+0.019$ / $+0.069$ & -- \\
+v2 Zero-shot ($\gamma=1$) & $7.2$ & $0.450$ & $-0.376$ & $+0.138$ $[-0.126,+0.333]$ & $0.199$ \\
+v2 Activity-only ($\gamma=1$) & $17.6$ & $0.463$ & $-0.282$ & $+0.233$ $[+0.109,+0.350]$ & $0.193$ \\
+v2 Aware ($\gamma=1$) & $16.9$ & $0.499$ & $-0.329$ & $+0.185$ $[+0.017,+0.334]$ & $0.202$ \\
+v2 Aware-resolved15 ($\gamma=1$) & $15.0$ & $0.496$ & $-0.351$ & $+0.163$ $[-0.030,+0.334]$ & $0.210$ \\
+v2 Activity / Res15 ($\gamma^*=0.5$) & $27.3$ / $24.4$ & $0.647$ / $0.656$ & $-0.377$ / $-0.415$ & $+0.138$ / $+0.100$ & $0.193$ / $0.210$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[h!]
+\vspace{-4pt}
+\centering\footnotesize
+\caption{Encoder diagnostics comparing single-cell v1 (\texttt{epoch-08.pt}) and clean three-cell Malinois v2 (\texttt{k562-epoch-26.pt}) on 61{,}316 chr 7/13 validation sequences (reporting $R^2$, mean absolute error [MAE], standard deviation [SD], and Spearman $\rho$) and 101 unseen K562 task loci (63 eligible for utility).}
+\label{tab:enc_diag}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Diagnostic & Single-cell v1 & Clean 3-cell v2 \\
+\midrule
+Upstream chr 7/13 K562 $R^2$ / MAE / Spearman $\rho$ & $0.463$ / $0.577$ / $0.641$ & $0.734$ / $0.388$ / $0.780$ \\
+Upstream chr 7/13 HepG2 $R^2$ / SKNSH $R^2$ & -- & $0.735$ / $0.733$ \\
+\texttt{lin1} weight norm $\|\mathbf{W}_{\text{lin1}}\|_F$ / Jensen shift ($\log_2$) & $204$ / $-0.144$ & $1.61$ / $-0.001$ \\
+Expected 1-bp contrast RMS ratio (train/eval) & $1.34$ & $0.975$ \\
+Zero-shot predicted vs.\ measured parent gap ($\log_2$) & $0.154$ vs.\ $0.916$ & $0.453$ vs.\ $0.916$ \\
+Zero-shot interaction $I$ Spearman $\rho$ (pred SD) / 63-locus utility & $0.065$ ($0.065$) / $-0.385$ & $0.153$ ($0.121$) / $-0.022$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[h!]
+\vspace{-4pt}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Development-only signal-filtered, proximal-focused ($\le 10$ bp), and wider-weight loss extensions on folds 0 and 1 validation partitions (seed 4762, zero outer-test or reserved access). Utility-selected macro utility is shown in parentheses.}
+\label{tab:dev_loss}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Development arm (weights $\lambda_\Delta,\lambda_I,\lambda_{\text{rank}}$) & Act.\ loss & Int.\ $\rho$ & Top-5 utility (util-sel) & Top-5 dist. \\
+\midrule
+Activity-only & $0.462$ & $0.161$ & $-0.027$ ($+0.149$) & $0.517$ \\
+Aware ($0.5,0.5,0.25$) & $0.464$ & $0.166$ & $-0.021$ ($+0.107$) & $0.524$ \\
+Aware-invvar (SE floor $0.05$) & $0.455$ & $0.151$ & $-0.102$ ($+0.092$) & $0.563$ \\
+\textbf{Aware-resolved15 (promoted)} & $0.467$ & $0.169$ & $\mathbf{-0.005}$ ($+0.064$) & $0.507$ \\
+\midrule
+Aware-prox10 ($\le 10$ bp, $0.5,0.5,0.25$) & $0.468$ & $0.165$ & $-0.044$ ($+0.042$) & $0.531$ \\
+Aware-strong2 ($0.5,2.0,1.0$) & $0.455$ & $0.169$ & $-0.096$ ($+0.091$) & $0.568$ \\
+Aware-strong5 ($0.5,5.0,2.0$) & $0.468$ & $0.173$ & $-0.029$ ($+0.051$) & $0.518$ \\
+Aware-prox10-strong2 ($\le 10$ bp, $0.5,2.0,1.0$) & $0.477$ & $0.170$ & $-0.056$ ($+0.084$) & $0.529$ \\
+Aware-resolved15-strong2 ($0.5,2.0,1.0$) & $0.485$ & $0.169$ & $-0.061$ ($+0.083$) & $0.529$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Activity-selection sensitivity and disturbance-cap calibration.}
+Selecting checkpoints by validation activity loss instead of utility yielded fixed-$\gamma$ outer utilities of $+0.009$ (activity), $-0.028$ (aware), and $-0.008$ (aware-resolved15), while nested validation $\gamma$ lifted all three arms to $+0.042$, $+0.024$, and $+0.037$ (keeping all nested pairwise CIs inside $\pm 0.10$).
+A fixed predicted disturbance cap of $0.50$ kept 89.5\%--92.1\% coverage and lifted utility to $+0.039$ $[-0.093,+0.182]$ (activity) and $+0.038$ $[-0.094,+0.183]$ (aware).
+
+\clearpage
+\begin{table}[h!]
+\vspace{-4pt}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\caption{Selective-editing confidence abstention ($\hat{U}\ge\tau$, abstained slots score $0$) on locked Malinois v2 across dense K562 (63 loci, 3 seeds), post-hoc dev-locked reserved K562 (10 loci, zero reserved tuning), and dense HepG2 (65 loci, seed 4762). $\text{Slot }U = \text{Net utility}/\text{Cov.}$ gives mean utility per edited slot.}
+\label{tab:abst_app}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Dataset, policy, and arm & $\tau^*$ & Cov.\ (\%) & Net utility [95\% CI] & Gain vs.\ always [95\% CI] & Slot $U$ \\
+\midrule
+K562 dense, Nested (Act/Aw/R15) & fold & $54.9$/$54.8$/$57.4$ & $+0.117$/$+0.120$/$+0.136$ & $+0.099$/$+0.092$/$+0.110$ & $+0.213$/$+0.219$/$+0.238$ \\
+K562 dense, Val-locked Activity & $0.15$ & $49.9$ & $+0.128$ $[+0.004,+0.271]$ & $+0.110$ $[+0.055,+0.173]$ & $+0.256$ \\
+K562 dense, Val-locked Aware & $0.15$ & $53.2$ & $+0.136$ $[+0.004,+0.283]$ & $+0.108$ $[+0.062,+0.162]$ & $+0.256$ \\
+K562 dense, Val-locked Res15 & $0.15$ & $54.3$ & $+0.141$ $[+0.017,+0.283]$ & $+0.114$ $[+0.065,+0.171]$ & $+0.260$ \\
+K562 dense, Activity ($\tau=0.50$/$0.75$) & $0.5$/$.75$ & $11.6$/$6.3$ & $+0.118$/$+0.088$ ($>0$) & $+0.100$/$+0.070$ & $+1.014$/$+1.387$ \\
+\midrule
+K562 res., Dev-locked (Act/Aw/R15) & $0.15$ & $28.5$/$30.0$/$34.1$ & $-0.095$/$-0.106$/$-0.144$ & $+0.187$/$+0.223$/$+0.208$ & $-0.333$/$-0.355$/$-0.421$ \\
+HepG2 dense, Nested (Act/Aw/R15) & fold & $32.0$/$33.5$/$27.7$ & $-0.002$/$+0.000$/$-0.011$ & $+0.146$/$+0.130$/$+0.149$ & $-0.007$/$+0.001$/$-0.038$ \\
+HepG2 dense, Val-locked Act/R15 & $0.25$ & $28.0$/$23.4$ & $+0.012$/$+0.007$ & $+0.160$/$+0.167$ & $+0.044$/$+0.032$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[h!]
+\vspace{4pt}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Cross-cell clean Malinois v2 replication on dense HepG2 (65 eligible loci, 101 loci for interaction $\rho$, matched 5-fold transfer, seed 4762). Both aware minus activity ($+0.018$ $[-0.030,+0.066]$) and aware-resolved15 minus activity ($-0.012$ $[-0.093,+0.083]$) satisfy $\pm 0.10$ equivalence.}
+\label{tab:hepg2_app}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+HepG2 policy (utility-selected) & Rest.\ (\%) & Dist.\ ($\log_2$) & Utility [95\% CI] & Int.\ $\rho$ (1--5 / $>50$ bp) & Zero-$I$ $U$ \\
+\midrule
+Random / Oracle & $-4.96$ / $70.7$ & $0.364$ / -- & $-0.378$ / $+0.714$ & -- & -- \\
+v2 Zero-shot (branch 1) & $16.6$ & $0.433$ & $-0.145$ $[-0.252,-0.038]$ & $0.135$ ($0.483$ / $0.054$) & $-0.148$ \\
+v2 Activity-only ($\gamma=1$) & $20.8$ & $0.465$ & $-0.148$ $[-0.275,-0.026]$ & $0.120$ ($0.475$ / $0.047$) & $-0.142$ \\
+v2 Aware ($\gamma=1$) & $23.5$ & $0.492$ & $-0.130$ $[-0.254,-0.009]$ & $0.124$ ($0.489$ / $0.049$) & $-0.144$ \\
+v2 Aware-resolved15 ($\gamma=1$) & $21.5$ & $0.470$ & $-0.160$ $[-0.285,-0.038]$ & $0.119$ ($0.479$ / $0.042$) & $-0.139$ \\
+v2 Act / Aw / R15 (nested $\gamma$) & $29.3$/$27.4$/$28.8$ & $0.510$/$0.504$/$0.547$ & $-0.040$/$-0.072$/$-0.061$ & $0.120$/$0.124$/$0.119$ & -- \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[h!]
+\vspace{4pt}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Mechanistic distance stratification, epistasis decomposition (Full minus Zero-$I$ additive), and saliency case metrics on clean three-cell Malinois v2 (activity-only arm unless noted).}
+\label{tab:mech_app}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Mechanistic metric or paired contrast & Value [95\% CI] \\
+\midrule
+Dense K562: Zero-$I$ minus random / Activity minus Zero-$I$ (63 loci) & $+0.262$ / $+0.210$ $[+0.083,+0.351]$ \\
+Dense K562: Activity minus global epistasis (smooth / isotonic) / frozen probe & $+0.173$ / $+0.151$ / $+0.032$ $[-0.042,+0.106]$ \\
+Interaction $\rho$ within $1$--$5$ bp: K562 (101) / HepG2 (101) / Reserved (12) & $0.467$ / $0.475$ / $0.571$ \\
+Interaction $\rho$ within $\le 10$ bp (K562 / HepG2 / Reserved) and $>50$ bp (K562 / Reserved) & $0.418$ / $0.440$ / $0.476$ and $0.064$ / $0.049$ \\
+K562 proximal ($\le 10$ bp) top-5 nomination share (oracle share $29.2\%$) & $45.4\%$ \\
+Case studies (top-5 vs.\ oracle $U$): \path{7:139875230:C:T:wC} / \path{20:61464184:C:T:wC} & $+2.15$ vs.\ $+2.50$ / $+1.88$ vs.\ $+2.47$ \\
+Reserved ($n=10$): Zero-$I$ $U$ / additive filter gain / epistasis gain (Act / Aw / R15) & $-0.248$ / $+0.266$ / $-0.033$, $-0.082$, $-0.101$ \\
+Reserved dev-locked abstention ($\tau^*=0.15$): sep $\ge 14$ bp ($n=6$) vs.\ $\le 13$ bp ($n=4$) $U$ & $-0.006$ vs.\ $-0.228$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Secondary diagnostics and benchmark references.}
+On upstream chr 7/13 validation, clean v2 reached K562 Pearson $r=0.860$, while zero-shot Spearman $\rho$ across 101 unseen K562 enhancers rose to $0.609$ (activity), $0.510$ ($\Delta_H$), and $0.466$ ($\Delta_L$).
+On K562 (63 loci), nested $\gamma$ shifted utility by $-0.002$ (activity), $+0.009$ (aware), and $+0.008$ (Res15), reliable sign-reversal accuracy rose from $26.4\%$/$24.2\%$ (v1) to $49.7\%$/$48.6\%$ (v2 activity/aware), generic low-background activation scored $-0.260$ utility ($0.846$ disturbance), validation-locked abstention ($\tau^*=0.15$) reached $37.3\%$ conditional restoration on edited slots, and proximal-only abstention ($\le 10$ bp) scored $+0.076$ (val-locked) and $+0.052$ (nested) for activity (no arm CI $>0$).
+On HepG2 (65 loci), nested $\gamma$ lifted activity utility by $+0.108$ $[+0.016,+0.212]$, val-locked aware abstention ($\tau^*=0.10$) scored $-0.051$, and unconditional activity scored $-0.527$ on 8 eligible K562-flipped loci versus $-0.095$ on 57 shared loci.
+On the 12 oriented reserved designs, activity-only Spearman $\rho$ reached $0.663$ (activity), $0.613$ ($\Delta_H$), and $0.547$ ($\Delta_L$) versus $0.609$, $0.501$, and $0.455$ on dense K562.
+Oracle top-five ceilings were $+0.749$ on dense K562 and $+0.585$ on reserved designs, where cross-background transport ($n=8$) changed utility by $-0.050$ (activity), $-0.052$ (aware), $-0.048$ (Res15), and $-0.012$ (zero-shot).
+
+\end{document}

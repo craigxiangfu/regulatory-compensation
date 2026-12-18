@@ -1,0 +1,213 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.6in]{geometry}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Learning Background-Specific Regulatory Compensation with Interaction- and Decision-Aware Sequence Models},pdfauthor={Xiang Fu},pdfsubject={COMS W4762 Interim Report}}
+\usepackage{microtype}
+\usepackage{multicol}
+\captionsetup{font=small,labelfont=bf,skip=2.5pt}
+\setlength{\parskip}{0.1em}
+\setlength{\bibsep}{0pt plus 0.2ex}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.0}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\bfseries}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{0.9ex plus .2ex}{0.35ex}
+\emergencystretch=1em
+\clubpenalty=10000
+\widowpenalty=10000
+\brokenpenalty=10000
+
+\begin{document}
+\begin{center}
+{\large\bfseries Learning Background-Specific Regulatory Compensation with\\
+Interaction- and Decision-Aware Sequence Models}\\[3pt]
+{\normalsize Interim Report \quad\textbullet\quad Xiang Fu}\\[1pt]
+{\small COMS W4762: Machine Learning for Functional Genomics \quad\textbullet\quad November 13, 2026}
+\end{center}
+\vspace{-2pt}
+
+\section{Introduction}
+
+A change that restores reporter activity to a damaged regulatory element may not be a compensatory edit,
+because it may increase activity in the original background just as much. What distinguishes a compensatory
+edit from an increase in activity is the specificity of its effect to the background. Therefore, we want to
+know if a sequence model can identify a second site change that restores activity and whether the change
+leaves reporter activity in the original background of the element close to unaltered. The model should
+generally be able to predict the effects of second site changes and select edits for regulatory elements of
+which it has no previous knowledge. The goal of the model will be to identify changes that restore reporter
+activity as measured by the massively parallel reporter assay (MPRA), not endogenous expression.
+
+The data are the paired-background saturation-mutagenesis maps of \citet{siraj2026}
+(\href{https://doi.org/10.5281/zenodo.15297965}{data archive}). Each
+element supplies a higher-activity background $x_H$, a damaged background $x_L$, and both carrying the same
+non-focal substitution $m$ (Figure~\ref{fig:workflow}). The quartet defines $\Delta_H(m)=y_{Hm}-y_H$,
+$\Delta_L(m)=y_{Lm}-y_L$ and interaction $I(m)=\Delta_L-\Delta_H$. With gap $D=y_H-y_L$, the endpoints are
+restoration $R(m)=1-|y_{Lm}-y_H|/D$, disturbance $C(m)=|\Delta_H(m)|$, and preservation-aware utility
+$U(m)=D\,R(m)-\gamma C(m)$ with $\gamma=1$. Leaving the sequence unchanged scores $U=0$.
+
+The two arms use the same Malinois convolutional MPRA model \citep{gosai2024} with identical initialization.
+Both arms use the same candidates, folds, tuning budget and nomination rule. The activity-only arm estimates
+the four activities. The aware arm uses learning strategies from task-based approaches \citep{donti2017} and
+contrastive epistasis \citep{brookes2023}, and adds losses for edit effects, interactions and weighted pairwise
+preferences. A representation of global epistasis, using a nucleotide-additive ridge and an isotonic readout,
+is used as a baseline \citep{otwinowski2018,tareen2022}. Effect signs are constrained not to reverse across
+backgrounds in this baseline. Model-guided editing \citep{schreiber2020} and compensation in Human Accelerated
+Regions \citep{whalen2023} are considered in the task. Locus-level decontamination facilitates evaluation on
+unseen elements \citep{drusinsky2026}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/workflow.pdf}
+\caption{Project overview. The same edit is assayed in two backgrounds. Matched models nominate edits on unseen
+loci, balancing restoration against disturbance of the original background.}
+\label{fig:workflow}
+\end{figure}
+
+\section{Data and exploratory analysis}
+
+I reprocessed the checksum-verified raw archive: 68{,}026 non-focal K562 quartets across 114 elements carry all
+four marginal standard errors. Direction comes from the independently assayed original screen, which orients
+101 elements. The other 13 lack a matched screen pair with a non-zero gap. The task set has 60{,}267 quartets
+(median 597/element), with 63 loci eligible for restoration: $D\ge0.25$ and a conservative 95\% gap interval
+above zero. The 14 multi-background designs are reserved, and five locus-grouped outer folds are frozen.
+Independent rebuilding reproduced the split manifest and counts.
+
+Parent gaps vary substantially: median $D=0.63$ $\log_2$ units, inter-quartile range [0.16, 1.40], and 28\%
+below 0.25 (Figure~\ref{fig:eda}). Edit effects correlate across backgrounds (Pearson's $r=0.66$), with interaction
+standard deviation 0.46. Propagating all four marginal errors independently gives median interaction standard
+error 0.223. Only 15.3\% of candidates exceed 1.96 standard errors, without multiple-testing correction.
+Most individual interactions are unresolved under this error model.
+
+Principal component analysis (PCA) on 256 normalized 4-mer frequencies gives a smooth GC-content gradient rather
+than discrete clusters. The first component (PC1) explains 10\% of the variability and correlates with GC content
+at 0.98. PC1 shows little fold association ($\eta^2=0.008$). This does not establish independence of sequence
+composition and fold assignment.
+
+Pretraining retains 608{,}234 training and 61{,}316 validation sequences after excluding task loci and their
+100~kb neighborhoods, with sequence screening at 95\% identity or more in both orientations.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/eda.pdf}
+\caption{K562 data. (a) Gaps across 101 loci, with threshold $D=0.25$ dashed. (b) Edit effects for 60{,}267
+quartets, with $y=x$ in red. (c) Measured interaction and a Gaussian reference propagating all four marginal
+errors independently. (d) Sequence-composition PCA, colored by GC content.}
+\label{fig:eda}
+\end{figure}
+
+\newpage
+\section{Methods and experiments}
+
+Both arms employ the K562-specific Malinois branch for bulk MPRA, with one-hot-encoded 200-bp inserts and
+published 200-bp flanks on each side. My implementation reproduces the released checkpoint's outputs, but public
+weights never initialize an experiment. Full comparisons use five locus-grouped folds and three paired seeds,
+with validation-selected learning rates and stopping points. Predicted utility ranks five nominees per locus.
+Paired intervals use 20{,}000 whole-locus bootstrap samples, conditional on the fitted models, with a
+seed-resampling crossed bootstrap as sensitivity. Baselines are no edit ($U=0$), random selection, and positional
+one-hot ridge models with linear and isotonic readouts.
+
+I compared task-only initialization with clean upstream pretraining (12 passes, epoch 8 selected, validation
+Spearman 0.641 and $R^2=0.463$). An audit corrected independent quartet dropout masks, an uneven preference
+sampler and cross-locus loss pooling. The refit objective passed exact loss and gradient tests. Follow-ups
+include a validation-only supervision ablation and a 24-fit comparison of full fine-tuning with a frozen encoder
+and 141-parameter readout. Selected checkpoints were locked before scoring. Independent rescoring covered
+723{,}204 prediction rows across primary and sensitivity selection rules.
+
+\section{Preliminary results}
+
+\begin{table}[t]
+\centering\small
+\caption{Held-out K562, corrected objective with shared encoder. Means over 63 eligible loci (101 for interaction
+mean absolute error, MAE), averaging three seeds per locus. Paired 95\% locus intervals; $\log_2$ units except restoration.}
+\label{tab:main}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Endpoint & Activity-only & Aware & Aware $-$ activity [95\%] \\
+\midrule
+Top-five restoration & 4.42\% & 3.71\% & $-0.71$ pp $[-5.05,+2.97]$ \\
+Original-background disturbance & 0.5140 & 0.5060 & $-0.0080$ $[-0.0423,+0.0247]$ \\
+Top-five gap closure & 0.0934 & 0.0940 & $+0.0006$ $[-0.0306,+0.0304]$ \\
+Net utility (no edit $=0$) & $-0.4206$ & $-0.4120$ & $+0.0086$ $[-0.0409,+0.0571]$ \\
+Interaction MAE & 0.29719 & 0.29699 & $-0.0002$ $[-0.0014,+0.0011]$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/results.pdf}
+\caption{(a) Paired restoration differences over 63 loci. The first run is superseded. (b) Exploratory utility
+changes from re-ranking frozen predictions, with evaluation $\gamma=1$ and pointwise paired 95\% locus intervals.
+(c) Held-out element-macro Spearman correlations. Blue denotes activity-only, orange aware.}
+\label{fig:res}
+\end{figure}
+
+Restoration was greater for activity-only (4.42\%) than aware (3.71\%), but the aware-minus-activity interval
+$[-5.05,+2.97]$ percentage points allows either direction. The utility difference is also uncertain
+(Table~\ref{tab:main}).
+
+Neither arm has consistently outperformed the other (Figure~\ref{fig:res}a). Only the uncorrected sampler's
+utility contrast, $+0.0443$ $[+0.0031,+0.0882]$, excluded zero among the four full comparisons. Correction changed
+that contrast by $-0.0357$ $[-0.1067,+0.0306]$. The restoration interval still allows benefits and harms of
+several percentage points.
+
+Diagnostics show why the comparison is difficult to interpret. Activity Spearman is 0.44, mutation-effect
+correlations 0.34/0.30, but interaction correlation only 0.054. Predicted interaction standard deviation is 0.063
+against 0.366 observed, and the mean predicted parent gap is 0.16 against 0.92 measured. Both arms are almost
+additive across backgrounds. With independent edited-construct errors and shared parent offsets cancelling
+within loci, a Pearson attenuation diagnostic is approximately 0.755, against observed Pearson 0.142/0.147.
+This is a sensitivity estimate, not a validated Spearman ceiling or a diagnosis of model capacity.
+
+Both arms have observed utility near $-0.42$, versus 0 for no edit. Independent Gaussian errors in all four
+states, with observed parents as latent plug-in means, give neutral-edit expected utility $-0.109$, or $-0.080$
+holding parents fixed. These are model sensitivities, not measured floors or proof of biological damage. At a
+predicted disturbance cap of 0.25, about 79\% of slots are filled, but 55--57\% of nominations exceed the cap.
+
+The neural arms outperform the sequence baselines on restoration: ridge $-9.3\%$, isotonic readout $-13.2\%$,
+and random selection $-10.6\%$. The ridge-minus-aware gap is $-13.0$ points $[-18.4,-7.4]$, using a tie-aware
+nomination rule. Preference supervision improved fold-0 restoration by 12.4 points and utility by 0.036, but not
+fold 1. Only 19 edits across 12 loci have reliable sign reversals.
+
+In a 24-cell L2 starting-point (L2-SP) study
+\citep{li2018}, primary aware-anchoring and aware-minus-activity restoration and utility intervals at
+$\lambda=0.01$ include zero on development panels of 9 and 12 eligible loci. At $\lambda=0.1$, fold-0
+aware-minus-activity intervals exclude zero, but the utility benefit does not recur on fold 1.
+
+Changing the decision rule gives a larger point estimate than changing the objective. Re-ranking frozen
+predictions from $\gamma_{\mathrm{nom}}=1$ to 0.25, with $\gamma_{\mathrm{eval}}=1$, gives activity-only
+$+0.124$ $[+0.034,+0.231]$ in utility and aware $+0.071$ $[-0.017,+0.173]$ (Figure~\ref{fig:res}b).
+Intervals are pointwise, without adjustment for searching the grid. A measured oracle reaches
+$+0.749$ $[+0.620,+0.895]$, but selects and scores on the same noisy measurements: it is an optimistic
+observed-data upper bound. The sweep is exploratory, with no validated $\gamma$ choice.
+
+\section{Next steps}
+
+The weak predicted interaction signal leaves three responses. First, choose $\gamma_{\mathrm{nom}}$ on validation
+loci within each fold. Second, tune the auxiliary weights $\lambda_\Delta$, $\lambda_I$, $\lambda_{\mathrm{rank}}$
+and preference temperature, which were held fixed despite the proposal. Third, justify an equivalence margin
+before a new evaluation. The utility interval's half-width of about 0.05 does not
+establish equivalence. The result remains an uncertain difference.
+
+The final report will aim for four components: exploratory nested evaluation of nomination weights, HepG2
+replication on the same locus splits, testing the 14 reserved multi-background elements, and calibration of
+coverage and violation rates. A new protocol does not undo prior test inspection, and confirmation needs untouched outcomes.
+HepG2 adds measurements but no independent loci. If these analyses remain inconclusive, the deliverable is a
+negative result with an interval and a benchmark.
+
+\textit{Question.} What utility difference would be biologically meaningful as a margin for a future equivalence test?
+
+\footnotesize
+\setlength{\columnsep}{11pt}
+\raggedcolumns
+\begin{multicols}{3}
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{multicols}
+\end{document}

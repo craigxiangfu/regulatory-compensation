@@ -1,0 +1,336 @@
+{
+  "locked_utc": "2026-12-05T12:57:28.693607+00:00",
+  "selection_policy": "utility",
+  "orientation_policy": "rc_mean",
+  "dropout_scale": 0.0,
+  "gamma_lock_sha256": "84b1f64753c57cab0a216e98056b5229388bb45becaf8174b6ec8a1b3fd65185",
+  "global_locked_gamma": {
+    "activity": 0.5,
+    "aware": 1.0,
+    "aware_resolved15": 0.5
+  },
+  "equivalence_margin": 0.1,
+  "constructs_manifest_sha256": "5512107fa2f2bb525f2978211ef9bf60ac83754abc42bf582c7bc41256ae6143",
+  "predictions_sha256": "40fa1d98120880a046535d94c5c558715856b06ddcfbf50b981fe49c828eae73",
+  "unique_sequences": 28544,
+  "rows": 7136,
+  "fits": [
+    {
+      "arm": "activity",
+      "seed": 4762,
+      "fold": 0,
+      "sha256": "9895f0c7533059483a634822394c26e7960b3d09e4ec2669d4e4be9aa19ef172",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4762-fold-0/activity-utility.pt"
+    },
+    {
+      "arm": "activity",
+      "seed": 4762,
+      "fold": 1,
+      "sha256": "b15cf66ee04847cf5e5829fb53478d70da3cf081c1f83ffdedffb67fff0b10a2",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4762-fold-1/activity-utility.pt"
+    },
+    {
+      "arm": "activity",
+      "seed": 4762,
+      "fold": 2,
+      "sha256": "1334dc81f2a1b0b0a75b3c8f79c474ab480238d516b072c1ebafe97ef143a5d7",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4762-fold-2/activity-utility.pt"
+    },
+    {
+      "arm": "activity",
+      "seed": 4762,
+      "fold": 3,
+      "sha256": "471b8f886d7b9411eb3fd318c5fd9b202a718d28b277424db57483e688791e72",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4762-fold-3/activity-utility.pt"
+    },
+    {
+      "arm": "activity",
+      "seed": 4762,
+      "fold": 4,
+      "sha256": "9895f0c7533059483a634822394c26e7960b3d09e4ec2669d4e4be9aa19ef172",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4762-fold-4/activity-utility.pt"
+    },
+    {
+      "arm": "activity",
+      "seed": 4763,
+      "fold": 0,
+      "sha256": "9895f0c7533059483a634822394c26e7960b3d09e4ec2669d4e4be9aa19ef172",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4763-fold-0/activity-utility.pt"
+    },
+    {
+      "arm": "activity",
+      "seed": 4763,
+      "fold": 1,
+      "sha256": "367547c7375a82482504586091d79fed68d4cefeb5e43099bdb6156e5072141c",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4763-fold-1/activity-utility.pt"
+    },
+    {
+      "arm": "activity",
+      "seed": 4763,
+      "fold": 2,
+      "sha256": "7839a0fe1b5a2c8298f3e8bf1ccde4d82d6bccfc5f27db183f6b6e07c92b1da9",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4763-fold-2/activity-utility.pt"
+    },
+    {
+      "arm": "activity",
+      "seed": 4763,
+      "fold": 3,
+      "sha256": "cb02de33a3d9fb3db5b0537e8030f8c84bbe7e9d59f84bbe0448b45bcbdb8a6f",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4763-fold-3/activity-utility.pt"
+    },
+    {
+      "arm": "activity",
+      "seed": 4763,
+      "fold": 4,
+      "sha256": "9895f0c7533059483a634822394c26e7960b3d09e4ec2669d4e4be9aa19ef172",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4763-fold-4/activity-utility.pt"
+    },
+    {
+      "arm": "activity",
+      "seed": 4764,
+      "fold": 0,
+      "sha256": "58b6d90021987698439ea22aec410e4bc5752bf4a84321df2433a37e85f2d135",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4764-fold-0/activity-utility.pt"
+    },
+    {
+      "arm": "activity",
+      "seed": 4764,
+      "fold": 1,
+      "sha256": "02d6be239c4413b8c79ff6a8c09f10b90545cd05cab4372b1e1288c5eb13fede",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4764-fold-1/activity-utility.pt"
+    },
+    {
+      "arm": "activity",
+      "seed": 4764,
+      "fold": 2,
+      "sha256": "d2bc845a92dbf8f3aab832d789229c8a187c0619e0d2b122d8f9f57e966e255b",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4764-fold-2/activity-utility.pt"
+    },
+    {
+      "arm": "activity",
+      "seed": 4764,
+      "fold": 3,
+      "sha256": "90aa8afc48f1bbdf99609dadb0bc5bd4f5c71c176b892f429466a5bd0f469b05",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4764-fold-3/activity-utility.pt"
+    },
+    {
+      "arm": "activity",
+      "seed": 4764,
+      "fold": 4,
+      "sha256": "9895f0c7533059483a634822394c26e7960b3d09e4ec2669d4e4be9aa19ef172",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4764-fold-4/activity-utility.pt"
+    },
+    {
+      "arm": "aware",
+      "seed": 4762,
+      "fold": 0,
+      "sha256": "6b2546180ae0db84b3f1fa85ab969572ef877ef8b37fd930286b4a54da24aefb",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4762-fold-0/aware-utility.pt"
+    },
+    {
+      "arm": "aware",
+      "seed": 4762,
+      "fold": 1,
+      "sha256": "1b9417ce055902b9a2d12708dec3ccdd4f1b064bf1265e65503ee4950312fdd6",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4762-fold-1/aware-utility.pt"
+    },
+    {
+      "arm": "aware",
+      "seed": 4762,
+      "fold": 2,
+      "sha256": "5bf3ec2c542fc48abb56bd739179bfd61d477d774b912d08abb114dd57094fa4",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4762-fold-2/aware-utility.pt"
+    },
+    {
+      "arm": "aware",
+      "seed": 4762,
+      "fold": 3,
+      "sha256": "94a4222ca2d6c23c654b846acc4ac4f92b4936dc315a36f29bc26a3dcadee023",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4762-fold-3/aware-utility.pt"
+    },
+    {
+      "arm": "aware",
+      "seed": 4762,
+      "fold": 4,
+      "sha256": "9895f0c7533059483a634822394c26e7960b3d09e4ec2669d4e4be9aa19ef172",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4762-fold-4/aware-utility.pt"
+    },
+    {
+      "arm": "aware",
+      "seed": 4763,
+      "fold": 0,
+      "sha256": "9ff49a42708a5d7fd299748d1caec18f28bed26c044420d0aac5684f2d7968c1",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4763-fold-0/aware-utility.pt"
+    },
+    {
+      "arm": "aware",
+      "seed": 4763,
+      "fold": 1,
+      "sha256": "135c146fe4971dc8c4f3b953a8e45f998f3be901a275b939934caa76dee1d14d",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4763-fold-1/aware-utility.pt"
+    },
+    {
+      "arm": "aware",
+      "seed": 4763,
+      "fold": 2,
+      "sha256": "225e28bcb6e4de65c0362847ca71cccd118d5d8c41d490b6317c71876ce61d3d",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4763-fold-2/aware-utility.pt"
+    },
+    {
+      "arm": "aware",
+      "seed": 4763,
+      "fold": 3,
+      "sha256": "2ec4c6848b29b02725dd52ace00bf94f4ffaad8f93c0334eb2b538a0bf115bb7",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4763-fold-3/aware-utility.pt"
+    },
+    {
+      "arm": "aware",
+      "seed": 4763,
+      "fold": 4,
+      "sha256": "9895f0c7533059483a634822394c26e7960b3d09e4ec2669d4e4be9aa19ef172",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4763-fold-4/aware-utility.pt"
+    },
+    {
+      "arm": "aware",
+      "seed": 4764,
+      "fold": 0,
+      "sha256": "7a2a7aaf8d0c81d09ef9fde25a2a5ae5def768bdd54342741928ae29c2057db6",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4764-fold-0/aware-utility.pt"
+    },
+    {
+      "arm": "aware",
+      "seed": 4764,
+      "fold": 1,
+      "sha256": "254b01f0836fe3ab4744f38f3e40e0e64623300f4905a514652a62d3a573804f",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4764-fold-1/aware-utility.pt"
+    },
+    {
+      "arm": "aware",
+      "seed": 4764,
+      "fold": 2,
+      "sha256": "bd0ab5dd2f5cf41f86e6cab8a7e05cc49e89f98e151ab86109ce4d81969ef15d",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4764-fold-2/aware-utility.pt"
+    },
+    {
+      "arm": "aware",
+      "seed": 4764,
+      "fold": 3,
+      "sha256": "d3e86d8e347f05e406b412bb61b4c9af0f321f27f63b7eec1d7a6b38cd87b0a1",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4764-fold-3/aware-utility.pt"
+    },
+    {
+      "arm": "aware",
+      "seed": 4764,
+      "fold": 4,
+      "sha256": "9895f0c7533059483a634822394c26e7960b3d09e4ec2669d4e4be9aa19ef172",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4764-fold-4/aware-utility.pt"
+    },
+    {
+      "arm": "aware_resolved15",
+      "seed": 4762,
+      "fold": 0,
+      "sha256": "9895f0c7533059483a634822394c26e7960b3d09e4ec2669d4e4be9aa19ef172",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4762-fold-0/aware_resolved15-utility.pt"
+    },
+    {
+      "arm": "aware_resolved15",
+      "seed": 4762,
+      "fold": 1,
+      "sha256": "b299c6eeeceb5b9780403cee2a1ba14209f604c01430ee4ba09fdbd7ad0a00b4",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4762-fold-1/aware_resolved15-utility.pt"
+    },
+    {
+      "arm": "aware_resolved15",
+      "seed": 4762,
+      "fold": 2,
+      "sha256": "fdbeccdc4be608efbe1043d01e042758a4e0729b1a7fca0e4b1c7b023a5dde69",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4762-fold-2/aware_resolved15-utility.pt"
+    },
+    {
+      "arm": "aware_resolved15",
+      "seed": 4762,
+      "fold": 3,
+      "sha256": "306778d56cedcad944d26d966829884d219db0c65dfa5c3e2c14ac03eaeaf230",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4762-fold-3/aware_resolved15-utility.pt"
+    },
+    {
+      "arm": "aware_resolved15",
+      "seed": 4762,
+      "fold": 4,
+      "sha256": "9895f0c7533059483a634822394c26e7960b3d09e4ec2669d4e4be9aa19ef172",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4762-fold-4/aware_resolved15-utility.pt"
+    },
+    {
+      "arm": "aware_resolved15",
+      "seed": 4763,
+      "fold": 0,
+      "sha256": "b054c703853869be561a21f067802564d4b429e520033efd472bec186991f795",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4763-fold-0/aware_resolved15-utility.pt"
+    },
+    {
+      "arm": "aware_resolved15",
+      "seed": 4763,
+      "fold": 1,
+      "sha256": "4cb47c18dcf9d65a2c9fdfc4298bb9d3204e51a58f2e664881a3a0303f8c828b",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4763-fold-1/aware_resolved15-utility.pt"
+    },
+    {
+      "arm": "aware_resolved15",
+      "seed": 4763,
+      "fold": 2,
+      "sha256": "f7e1c94797bd105e7247f950074e18570dc5994ce27df9d9573e04e3933aaf07",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4763-fold-2/aware_resolved15-utility.pt"
+    },
+    {
+      "arm": "aware_resolved15",
+      "seed": 4763,
+      "fold": 3,
+      "sha256": "ebdf4d8b1fb10a944f22fa9ae9a1d7027e6f3d00dc15afcdf8c0dd71f351105c",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4763-fold-3/aware_resolved15-utility.pt"
+    },
+    {
+      "arm": "aware_resolved15",
+      "seed": 4763,
+      "fold": 4,
+      "sha256": "9895f0c7533059483a634822394c26e7960b3d09e4ec2669d4e4be9aa19ef172",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4763-fold-4/aware_resolved15-utility.pt"
+    },
+    {
+      "arm": "aware_resolved15",
+      "seed": 4764,
+      "fold": 0,
+      "sha256": "d814dcd793a7153da81cfa98dbe0bded9efe536ca7086a9f146686655a47a633",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4764-fold-0/aware_resolved15-utility.pt"
+    },
+    {
+      "arm": "aware_resolved15",
+      "seed": 4764,
+      "fold": 1,
+      "sha256": "ebaacbbdd3676245dad2a47c1490ecee0ba8d9f60e0a88d1bd8a4ba55ab005fd",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4764-fold-1/aware_resolved15-utility.pt"
+    },
+    {
+      "arm": "aware_resolved15",
+      "seed": 4764,
+      "fold": 2,
+      "sha256": "a673adffda6164bf2d04475f3942262059e3c3417b5d310062dccb2c760c422e",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4764-fold-2/aware_resolved15-utility.pt"
+    },
+    {
+      "arm": "aware_resolved15",
+      "seed": 4764,
+      "fold": 3,
+      "sha256": "256f46b610135fdb1dbd3729c7134f295020c34188d2707e2384be977b21364a",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4764-fold-3/aware_resolved15-utility.pt"
+    },
+    {
+      "arm": "aware_resolved15",
+      "seed": 4764,
+      "fold": 4,
+      "sha256": "9895f0c7533059483a634822394c26e7960b3d09e4ec2669d4e4be9aa19ef172",
+      "path": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-comparison-v2-2026-12-05/evaluated/seed-4764-fold-4/aware_resolved15-utility.pt"
+    }
+  ],
+  "zero_shot_checkpoint": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-pretrain-v2-2026-12-05/k562-epoch-26.pt",
+  "zero_shot_sha256": "c6294d7f8fcd6d0af328ee110e68379699c79caa5812169bb2cbf3b187b66d92"
+}

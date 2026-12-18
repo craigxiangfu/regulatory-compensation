@@ -1,0 +1,54 @@
+{
+  "comparison": "K562 Clean Malinois v2 (3-cell multi-task) 3-arm comparison + nested gamma + 14 reserved",
+  "created_utc": "2026-12-05T11:08:32.667262+00:00",
+  "cache": "/Users/xiangf/Library/Caches/coms-w4762-rescue",
+  "raw_archive_md5": "0043848d7658ac5cf402634b9685102e",
+  "split_sha256": "2dd0151376540ddf9d35633d562b3e9431cbbcfd6e1bd6c266bfb9bcd0a3bf70",
+  "quartets_sha256": "85716d37f8a61490099c0d70875d833bd7ad3c3fb05161e91eea4a778ce1b21e",
+  "pretraining_directory": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-pretrain-v2-2026-12-05",
+  "initializer_checkpoint": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-pretrain-v2-2026-12-05/k562-epoch-26.pt",
+  "initializer_sha256": "c6294d7f8fcd6d0af328ee110e68379699c79caa5812169bb2cbf3b187b66d92",
+  "upstream_dataset_sha256": "6f848283c0613e53526ad9cde7882dea26ac42affb6faf08a403665b2830e5cf",
+  "arms": [
+    "activity",
+    "aware",
+    "aware_resolved15"
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seeds": [
+    4762,
+    4763,
+    4764
+  ],
+  "sweeps": 1,
+  "lrs": [
+    3e-05,
+    0.0001
+  ],
+  "weight_decay": 0.01,
+  "dropout_scale": 0.0,
+  "orientation_policy": "rc_mean",
+  "aware_weights": [
+    0.5,
+    0.5,
+    0.25
+  ],
+  "temperature": 0.5,
+  "invvar_tau": 0.05,
+  "equivalence_margin": 0.1,
+  "primary_selection": "utility",
+  "sensitivity_selection": "activity",
+  "runtime": {
+    "python": "3.11.15",
+    "platform": "macOS-27.3-arm64-arm-64bit",
+    "numpy": "2.4.6",
+    "torch": "2.15.0",
+    "device": "mps"
+  }
+}

@@ -1,0 +1,2032 @@
+{
+  "archive_md5": "0043848d7658ac5cf402634b9685102e",
+  "cell_type": "K562",
+  "direction_exclusions": {
+    "11:3663422:A:G:wC": "no_nonzero_matched_screen_pair",
+    "12:126467943:G:A:wC": "no_nonzero_matched_screen_pair",
+    "15:96714746:T:G:wC": "no_nonzero_matched_screen_pair",
+    "16:333146:C:T:wC": "no_nonzero_matched_screen_pair",
+    "19:36605875:G:T:wC": "no_nonzero_matched_screen_pair",
+    "19:53360976:C:G:wC": "no_nonzero_matched_screen_pair",
+    "19:632675:C:T:wC": "no_nonzero_matched_screen_pair",
+    "22:42466980:A:T:wC": "no_nonzero_matched_screen_pair",
+    "2:48954905:T:C:wC": "no_nonzero_matched_screen_pair",
+    "4:187112629:G:C:wC": "no_nonzero_matched_screen_pair",
+    "4:6697673:T:C:wC": "no_nonzero_matched_screen_pair",
+    "6:127839843:A:C:wC": "no_nonzero_matched_screen_pair",
+    "6:42672407:T:C:wC": "no_nonzero_matched_screen_pair"
+  },
+  "directions": {
+    "10:121010256:A:G:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 3.25557844982104,
+          "alt_minus_ref": -1.7682254187241302,
+          "library": "27",
+          "ref_activity": 5.02380386854517,
+          "se_bound": 0.464227513095392,
+          "window": "wC"
+        }
+      ]
+    },
+    "10:75928933:T:C:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 2.32981806158058,
+          "alt_minus_ref": 1.1954801390295102,
+          "library": "42",
+          "ref_activity": 1.13433792255107,
+          "se_bound": 0.338180286964749,
+          "window": "wC"
+        }
+      ]
+    },
+    "10:81164146:C:T:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 2.3828832977120697,
+          "alt_minus_ref": -0.94134986535644,
+          "library": "27",
+          "ref_activity": 3.32423316306851,
+          "se_bound": 0.1805254957701498,
+          "window": "wC"
+        }
+      ]
+    },
+    "10:95535240:C:A:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 0.2294122251679889,
+          "alt_minus_ref": 0.1534568374834731,
+          "library": "42",
+          "ref_activity": 0.0759553876845158,
+          "se_bound": 0.5713347440828431,
+          "window": "wC"
+        }
+      ]
+    },
+    "11:61595564:C:T:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 4.65551898064176,
+          "alt_minus_ref": 2.8744048103456095,
+          "library": "42",
+          "ref_activity": 1.78111417029615,
+          "se_bound": 0.570935515137229,
+          "window": "wC"
+        }
+      ]
+    },
+    "11:75110589:A:G:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 5.79803762842183,
+          "alt_minus_ref": -0.8547548630817099,
+          "library": "41",
+          "ref_activity": 6.65279249150354,
+          "se_bound": 0.1483063033363607,
+          "window": "wC"
+        }
+      ]
+    },
+    "11:76887140:G:A:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 3.43396591207874,
+          "alt_minus_ref": -1.3708279166768897,
+          "library": "42",
+          "ref_activity": 4.8047938287556295,
+          "se_bound": 0.1834094480548431,
+          "window": "wC"
+        }
+      ]
+    },
+    "11:9336093:C:T:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 1.6675211313841498,
+          "alt_minus_ref": -1.3991464753119403,
+          "library": "42",
+          "ref_activity": 3.06666760669609,
+          "se_bound": 0.389140134600644,
+          "window": "wC"
+        }
+      ]
+    },
+    "11:94809826:C:T:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 1.69678401113529,
+          "alt_minus_ref": -0.3511538501442302,
+          "library": "42",
+          "ref_activity": 2.0479378612795203,
+          "se_bound": 0.461004698163834,
+          "window": "wC"
+        }
+      ]
+    },
+    "12:133337352:G:A:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 3.98059512394512,
+          "alt_minus_ref": -0.3216177788225201,
+          "library": "42",
+          "ref_activity": 4.30221290276764,
+          "se_bound": 0.1825692469816267,
+          "window": "wC"
+        }
+      ]
+    },
+    "12:31226835:T:A:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 5.35527772831988,
+          "alt_minus_ref": 0.021843411797809686,
+          "library": "41",
+          "ref_activity": 5.33343431652207,
+          "se_bound": 0.2197035253715588,
+          "window": "wC"
+        }
+      ]
+    },
+    "12:52604451:A:G:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 1.41884747099799,
+          "alt_minus_ref": 0.624433540883966,
+          "library": "42",
+          "ref_activity": 0.794413930114024,
+          "se_bound": 0.20864274212016698,
+          "window": "wC"
+        }
+      ]
+    },
+    "12:53440779:C:T:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 0.45632959782248,
+          "alt_minus_ref": -2.2408591249184,
+          "library": "30",
+          "ref_activity": 2.69718872274088,
+          "se_bound": 0.32503433719538,
+          "window": "wC"
+        }
+      ]
+    },
+    "13:44389479:T:G:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 0.6753233445157341,
+          "alt_minus_ref": -0.43670791765679584,
+          "library": "42",
+          "ref_activity": 1.11203126217253,
+          "se_bound": 0.374079635589048,
+          "window": "wC"
+        }
+      ]
+    },
+    "13:50432800:T:C:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": -0.0581593243314226,
+          "alt_minus_ref": 0.12413399333746139,
+          "library": "42",
+          "ref_activity": -0.182293317668884,
+          "se_bound": 0.47947992782603,
+          "window": "wC"
+        }
+      ]
+    },
+    "14:103560996:A:T:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 2.21133995039019,
+          "alt_minus_ref": 0.4825193926843496,
+          "library": "42",
+          "ref_activity": 1.7288205577058402,
+          "se_bound": 0.23345187123485,
+          "window": "wC"
+        }
+      ]
+    },
+    "14:106495830:G:A:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 1.73747623501845,
+          "alt_minus_ref": -1.7852864550589902,
+          "library": "42",
+          "ref_activity": 3.5227626900774403,
+          "se_bound": 0.2033659910640302,
+          "window": "wC"
+        }
+      ]
+    },
+    "14:65175364:A:C:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 3.382338806988089,
+          "alt_minus_ref": 2.598711457893769,
+          "library": "42",
+          "ref_activity": 0.78362734909432,
+          "se_bound": 0.1975916199573189,
+          "window": "wC"
+        }
+      ]
+    },
+    "14:65796846:G:C:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 0.3793856158496789,
+          "alt_minus_ref": -2.984387285244291,
+          "library": "27",
+          "ref_activity": 3.36377290109397,
+          "se_bound": 0.277606888013412,
+          "window": "wC"
+        }
+      ]
+    },
+    "14:78023519:C:G:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 0.313719906177963,
+          "alt_minus_ref": -1.8896701846923871,
+          "library": "42",
+          "ref_activity": 2.20339009087035,
+          "se_bound": 0.3877657595807519,
+          "window": "wC"
+        }
+      ]
+    },
+    "15:102068658:G:A:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 0.7154210434988126,
+          "alt_minus_ref": -0.14331362928049973,
+          "library": "27,28,31",
+          "ref_activity": 0.8587346727793124,
+          "se_bound": 0.256005854169083,
+          "window": "wC"
+        }
+      ]
+    },
+    "15:29077460:T:G:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 2.19904599108644,
+          "alt_minus_ref": -0.05927154857071004,
+          "library": "41",
+          "ref_activity": 2.25831753965715,
+          "se_bound": 0.6011569863940068,
+          "window": "wC"
+        }
+      ]
+    },
+    "15:55526886:C:T:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 0.377780403073098,
+          "alt_minus_ref": 0.510850575651001,
+          "library": "42",
+          "ref_activity": -0.133070172577903,
+          "se_bound": 0.6714060408434849,
+          "window": "wC"
+        }
+      ]
+    },
+    "15:65714008:C:G:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 5.7123297372267805,
+          "alt_minus_ref": 1.5419429028774,
+          "library": "42",
+          "ref_activity": 4.17038683434938,
+          "se_bound": 0.225497043500096,
+          "window": "wC"
+        }
+      ]
+    },
+    "15:83479349:T:C:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 0.266137199362478,
+          "alt_minus_ref": 0.10053792564231698,
+          "library": "42",
+          "ref_activity": 0.165599273720161,
+          "se_bound": 0.44974901163000003,
+          "window": "wC"
+        }
+      ]
+    },
+    "15:90670057:C:T:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 0.0439903753603858,
+          "alt_minus_ref": -0.5247930176050513,
+          "library": "42",
+          "ref_activity": 0.568783392965437,
+          "se_bound": 0.373718173716757,
+          "window": "wC"
+        }
+      ]
+    },
+    "16:193224:G:A:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 3.4592451217786606,
+          "alt_minus_ref": -1.2887242678681194,
+          "library": "27",
+          "ref_activity": 4.74796938964678,
+          "se_bound": 0.1865436794033185,
+          "window": "wC"
+        }
+      ]
+    },
+    "16:20687543:T:C:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 2.9065395582131703,
+          "alt_minus_ref": 0.7746245811184704,
+          "library": "42",
+          "ref_activity": 2.1319149770947,
+          "se_bound": 0.240259121601547,
+          "window": "wC"
+        }
+      ]
+    },
+    "16:3313726:G:C:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 5.57806146839126,
+          "alt_minus_ref": 1.2363875328822003,
+          "library": "41",
+          "ref_activity": 4.34167393550906,
+          "se_bound": 0.189979560007183,
+          "window": "wC"
+        }
+      ]
+    },
+    "16:72088461:A:C:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": -0.522445871688268,
+          "alt_minus_ref": -0.2837432616854939,
+          "library": "42",
+          "ref_activity": -0.238702610002774,
+          "se_bound": 0.551584590808508,
+          "window": "wC"
+        }
+      ]
+    },
+    "16:84228305:C:G:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 0.981860281813124,
+          "alt_minus_ref": -0.6789628273407059,
+          "library": "41",
+          "ref_activity": 1.66082310915383,
+          "se_bound": 0.346258456276234,
+          "window": "wC"
+        }
+      ]
+    },
+    "17:31239645:C:T:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 0.460256486479282,
+          "alt_minus_ref": -0.16693357175205598,
+          "library": "42",
+          "ref_activity": 0.627190058231338,
+          "se_bound": 0.400959500432309,
+          "window": "wC"
+        }
+      ]
+    },
+    "17:3563339:C:T:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 4.12034717000465,
+          "alt_minus_ref": -0.1693501913976796,
+          "library": "42",
+          "ref_activity": 4.28969736140233,
+          "se_bound": 0.2962480221994019,
+          "window": "wC"
+        }
+      ]
+    },
+    "17:57365039:C:T:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 1.99757252751634,
+          "alt_minus_ref": -0.8945185625773096,
+          "library": "31",
+          "ref_activity": 2.8920910900936496,
+          "se_bound": 0.22038610760447302,
+          "window": "wC"
+        }
+      ]
+    },
+    "18:33077912:C:T:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 2.9344448848265805,
+          "alt_minus_ref": -1.0614637828642497,
+          "library": "42",
+          "ref_activity": 3.99590866769083,
+          "se_bound": 0.17886532298204988,
+          "window": "wC"
+        }
+      ]
+    },
+    "18:3596818:T:A:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 4.6401146918909,
+          "alt_minus_ref": 0.3501555265005303,
+          "library": "42",
+          "ref_activity": 4.2899591653903695,
+          "se_bound": 0.1652094938979642,
+          "window": "wC"
+        }
+      ]
+    },
+    "18:43684365:G:C:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 4.63793384511567,
+          "alt_minus_ref": 0.15528779468166043,
+          "library": "42",
+          "ref_activity": 4.48264605043401,
+          "se_bound": 0.18470060275947792,
+          "window": "wC"
+        }
+      ]
+    },
+    "18:56084054:T:C:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 0.7321236415691009,
+          "alt_minus_ref": 0.34443724630528,
+          "library": "30",
+          "ref_activity": 0.3876863952638209,
+          "se_bound": 0.292048052838303,
+          "window": "wC"
+        }
+      ]
+    },
+    "19:10347084:T:C:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 2.16223059589028,
+          "alt_minus_ref": 1.1273894384599998,
+          "library": "28",
+          "ref_activity": 1.03484115743028,
+          "se_bound": 0.305840424589878,
+          "window": "wC"
+        }
+      ]
+    },
+    "19:1493207:C:T:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 0.6888865501432989,
+          "alt_minus_ref": 0.052445209274931015,
+          "library": "42",
+          "ref_activity": 0.6364413408683679,
+          "se_bound": 0.48755103547270695,
+          "window": "wC"
+        }
+      ]
+    },
+    "19:18364800:G:C:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": -0.109719818775062,
+          "alt_minus_ref": -2.119101753046262,
+          "library": "42",
+          "ref_activity": 2.0093819342712,
+          "se_bound": 0.5270525465084379,
+          "window": "wC"
+        }
+      ]
+    },
+    "19:2395960:T:C:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 1.71125212775946,
+          "alt_minus_ref": 0.6563058210421,
+          "library": "42",
+          "ref_activity": 1.05494630671736,
+          "se_bound": 0.3398902633691909,
+          "window": "wC"
+        }
+      ]
+    },
+    "19:2841397:C:T:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 6.06457350355291,
+          "alt_minus_ref": 0.8145215192081601,
+          "library": "42",
+          "ref_activity": 5.25005198434475,
+          "se_bound": 0.201096068846184,
+          "window": "wC"
+        }
+      ]
+    },
+    "19:4153566:A:G:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 4.7634792139417685,
+          "alt_minus_ref": -0.2562511999512411,
+          "library": "41",
+          "ref_activity": 5.01973041389301,
+          "se_bound": 0.27019476382000795,
+          "window": "wC"
+        }
+      ]
+    },
+    "19:44488352:G:A:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 3.5803185980203827,
+          "alt_minus_ref": -2.489974648574626,
+          "library": "27,28,29,30,31,32,33",
+          "ref_activity": 6.070293246595009,
+          "se_bound": 0.2091389047381897,
+          "window": "wC"
+        }
+      ]
+    },
+    "19:50836849:T:A:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 3.94572503655652,
+          "alt_minus_ref": -0.3631739821317703,
+          "library": "42",
+          "ref_activity": 4.30889901868829,
+          "se_bound": 0.22566414563595388,
+          "window": "wC"
+        }
+      ]
+    },
+    "1:11713563:G:A:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 0.454848903976744,
+          "alt_minus_ref": -0.5165311644091941,
+          "library": "42",
+          "ref_activity": 0.971380068385938,
+          "se_bound": 0.366471469408554,
+          "window": "wC"
+        }
+      ]
+    },
+    "1:209824707:A:T:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 5.39421780101096,
+          "alt_minus_ref": 0.21408440840431986,
+          "library": "42",
+          "ref_activity": 5.18013339260664,
+          "se_bound": 0.1601360408833485,
+          "window": "wC"
+        }
+      ]
+    },
+    "1:211556131:C:G:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 6.0786352438029,
+          "alt_minus_ref": -0.5456281291770102,
+          "library": "41",
+          "ref_activity": 6.62426337297991,
+          "se_bound": 0.1772623496557876,
+          "window": "wC"
+        }
+      ]
+    },
+    "1:230849886:T:G:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 1.356402682781955,
+          "alt_minus_ref": 1.360209992552472,
+          "library": "30,32",
+          "ref_activity": -0.003807309770517,
+          "se_bound": 0.26962917187047897,
+          "window": "wC"
+        }
+      ]
+    },
+    "1:93426167:G:A:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 0.5534933927677285,
+          "alt_minus_ref": 0.16800687059456748,
+          "library": "27,30",
+          "ref_activity": 0.385486522173161,
+          "se_bound": 0.2042996797608571,
+          "window": "wC"
+        }
+      ]
+    },
+    "20:42187297:G:A:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 4.28437644687694,
+          "alt_minus_ref": 0.24030976570643947,
+          "library": "41",
+          "ref_activity": 4.0440666811705,
+          "se_bound": 0.21664306511832,
+          "window": "wC"
+        }
+      ]
+    },
+    "20:45319505:T:A:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 2.85792872722526,
+          "alt_minus_ref": 2.1691161087745416,
+          "library": "42",
+          "ref_activity": 0.6888126184507181,
+          "se_bound": 0.7779144710306309,
+          "window": "wC"
+        }
+      ]
+    },
+    "20:45944659:G:C:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 6.09748632293921,
+          "alt_minus_ref": 3.8254199922351293,
+          "library": "27",
+          "ref_activity": 2.2720663307040803,
+          "se_bound": 0.17442620892034533,
+          "window": "wC"
+        }
+      ]
+    },
+    "20:50108980:G:A:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 2.26751516424565,
+          "alt_minus_ref": -0.46351879476147984,
+          "library": "30",
+          "ref_activity": 2.7310339590071298,
+          "se_bound": 0.2049269409895289,
+          "window": "wC"
+        }
+      ]
+    },
+    "20:5485337:G:A:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 5.28972352353901,
+          "alt_minus_ref": 0.7542608243013298,
+          "library": "41",
+          "ref_activity": 4.53546269923768,
+          "se_bound": 0.210663904894152,
+          "window": "wC"
+        }
+      ]
+    },
+    "20:61464184:C:T:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 0.309094205514027,
+          "alt_minus_ref": -4.647391071021732,
+          "library": "42",
+          "ref_activity": 4.956485276535759,
+          "se_bound": 0.2676577066216646,
+          "window": "wC"
+        }
+      ]
+    },
+    "22:21369454:A:G:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 1.01697089009032,
+          "alt_minus_ref": 0.5978373472284071,
+          "library": "41",
+          "ref_activity": 0.419133542861913,
+          "se_bound": 0.35206442447880604,
+          "window": "wC"
+        }
+      ]
+    },
+    "22:50742721:T:A:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 3.00956240288234,
+          "alt_minus_ref": 2.031042131365918,
+          "library": "42",
+          "ref_activity": 0.978520271516422,
+          "se_bound": 0.3240800850715019,
+          "window": "wC"
+        }
+      ]
+    },
+    "2:191049403:G:A:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 5.37583739421241,
+          "alt_minus_ref": -0.523175627783032,
+          "library": "31",
+          "ref_activity": 5.899013021995442,
+          "se_bound": 0.16581705682357922,
+          "window": "wC"
+        }
+      ]
+    },
+    "2:207629904:G:A:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 2.18271321632519,
+          "alt_minus_ref": -0.2265592215021699,
+          "library": "41",
+          "ref_activity": 2.40927243782736,
+          "se_bound": 0.222198110006146,
+          "window": "wC"
+        }
+      ]
+    },
+    "2:219272294:G:T:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 4.72597301248001,
+          "alt_minus_ref": 2.5986722247846,
+          "library": "27",
+          "ref_activity": 2.1273007876954098,
+          "se_bound": 0.1380398686677466,
+          "window": "wC"
+        }
+      ]
+    },
+    "2:224874874:G:A:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 1.4493408458471102,
+          "alt_minus_ref": -2.0130336790387,
+          "library": "42",
+          "ref_activity": 3.46237452488581,
+          "se_bound": 0.2707926844544408,
+          "window": "wC"
+        }
+      ]
+    },
+    "2:241510903:G:A:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 2.01807949878605,
+          "alt_minus_ref": 1.1165203684408609,
+          "library": "27",
+          "ref_activity": 0.9015591303451892,
+          "se_bound": 0.1738877505822043,
+          "window": "wC"
+        }
+      ]
+    },
+    "2:44001185:C:T:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 4.5806136701386295,
+          "alt_minus_ref": -1.419530050755501,
+          "library": "41",
+          "ref_activity": 6.000143720894131,
+          "se_bound": 0.17998122535376448,
+          "window": "wC"
+        }
+      ]
+    },
+    "2:47630213:T:C:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 4.34398822091542,
+          "alt_minus_ref": 0.33511938364491023,
+          "library": "41",
+          "ref_activity": 4.0088688372705095,
+          "se_bound": 0.1818818847108212,
+          "window": "wC"
+        }
+      ]
+    },
+    "3:100428356:A:G:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 5.339268316828,
+          "alt_minus_ref": -0.19532786828211002,
+          "library": "42",
+          "ref_activity": 5.53459618511011,
+          "se_bound": 0.225971983215938,
+          "window": "wC"
+        }
+      ]
+    },
+    "3:10328782:G:A:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": -0.0781164019780051,
+          "alt_minus_ref": -1.7425097010151251,
+          "library": "41",
+          "ref_activity": 1.66439329903712,
+          "se_bound": 0.6892335628057431,
+          "window": "wC"
+        }
+      ]
+    },
+    "3:108125614:C:T:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 1.05958103296723,
+          "alt_minus_ref": -1.6551393346359506,
+          "library": "42",
+          "ref_activity": 2.7147203676031806,
+          "se_bound": 0.2493117641511949,
+          "window": "wC"
+        }
+      ]
+    },
+    "3:150066540:T:A:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 2.27539317238504,
+          "alt_minus_ref": 0.0639731994314996,
+          "library": "29,31",
+          "ref_activity": 2.21141997295354,
+          "se_bound": 0.3247822364096428,
+          "window": "wC"
+        }
+      ]
+    },
+    "3:169530823:G:A:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 3.704611932329259,
+          "alt_minus_ref": -0.37855819592925943,
+          "library": "42",
+          "ref_activity": 4.083170128258518,
+          "se_bound": 0.1770903798673833,
+          "window": "wC"
+        }
+      ]
+    },
+    "3:42306446:C:T:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 4.5220845544026105,
+          "alt_minus_ref": -0.5632251463198399,
+          "library": "41",
+          "ref_activity": 5.08530970072245,
+          "se_bound": 0.17596519742099892,
+          "window": "wC"
+        }
+      ]
+    },
+    "3:48632756:A:C:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 4.344578160127857,
+          "alt_minus_ref": -0.16375347770420934,
+          "library": "27,30,31",
+          "ref_activity": 4.508331637832066,
+          "se_bound": 0.406459824192351,
+          "window": "wC"
+        }
+      ]
+    },
+    "4:100065509:T:G:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 2.79692794679511,
+          "alt_minus_ref": -0.9537213527748101,
+          "library": "30",
+          "ref_activity": 3.75064929956992,
+          "se_bound": 0.231713144674405,
+          "window": "wC"
+        }
+      ]
+    },
+    "4:48782249:T:C:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 1.9883594960307,
+          "alt_minus_ref": 0.52363909811285,
+          "library": "27",
+          "ref_activity": 1.46472039791785,
+          "se_bound": 0.20371010090441588,
+          "window": "wC"
+        }
+      ]
+    },
+    "5:138775301:C:T:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 6.059226523421942,
+          "alt_minus_ref": -0.3256677525341569,
+          "library": "41",
+          "ref_activity": 6.384894275956099,
+          "se_bound": 0.1677662329417243,
+          "window": "wC"
+        }
+      ]
+    },
+    "5:140699881:G:C:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 6.074458923359098,
+          "alt_minus_ref": 0.5883607920293175,
+          "library": "42",
+          "ref_activity": 5.486098131329781,
+          "se_bound": 0.188291918131555,
+          "window": "wC"
+        }
+      ]
+    },
+    "5:150828014:G:A:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 0.8617179455819329,
+          "alt_minus_ref": -3.3447792569915076,
+          "library": "42",
+          "ref_activity": 4.20649720257344,
+          "se_bound": 0.420013083603407,
+          "window": "wC"
+        }
+      ]
+    },
+    "5:162936464:A:G:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 1.28566107623003,
+          "alt_minus_ref": 0.727565777183656,
+          "library": "42",
+          "ref_activity": 0.558095299046374,
+          "se_bound": 0.371626722061439,
+          "window": "wC"
+        }
+      ]
+    },
+    "5:176731452:G:T:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 2.08521019336102,
+          "alt_minus_ref": -0.04017241445443975,
+          "library": "41",
+          "ref_activity": 2.12538260781546,
+          "se_bound": 0.2023353034471041,
+          "window": "wC"
+        }
+      ]
+    },
+    "5:52405693:C:A:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 5.9915520552227415,
+          "alt_minus_ref": -0.6846201339266988,
+          "library": "42",
+          "ref_activity": 6.67617218914944,
+          "se_bound": 0.1813192673312445,
+          "window": "wC"
+        }
+      ]
+    },
+    "5:76035067:G:A:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 3.0492259843719,
+          "alt_minus_ref": 0.0739794011685797,
+          "library": "42",
+          "ref_activity": 2.97524658320332,
+          "se_bound": 0.19804745284456798,
+          "window": "wC"
+        }
+      ]
+    },
+    "6:109625879:G:A:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 5.21671887050492,
+          "alt_minus_ref": 1.7859133116714951,
+          "library": "27,32",
+          "ref_activity": 3.4308055588334248,
+          "se_bound": 0.2085229156657709,
+          "window": "wC"
+        }
+      ]
+    },
+    "6:150263083:T:G:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 6.05567306033336,
+          "alt_minus_ref": 0.40252563775525996,
+          "library": "42",
+          "ref_activity": 5.6531474225781,
+          "se_bound": 0.1788899269475963,
+          "window": "wC"
+        }
+      ]
+    },
+    "6:167506274:A:G:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 4.11622664879898,
+          "alt_minus_ref": 3.43339392808804,
+          "library": "42",
+          "ref_activity": 0.6828327207109399,
+          "se_bound": 0.31316433985842973,
+          "window": "wC"
+        }
+      ]
+    },
+    "6:39111485:C:T:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 2.9040252624357903,
+          "alt_minus_ref": -1.460759496184279,
+          "library": "42",
+          "ref_activity": 4.364784758620069,
+          "se_bound": 0.1737517587277413,
+          "window": "wC"
+        }
+      ]
+    },
+    "6:49524446:T:C:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 2.78357405589837,
+          "alt_minus_ref": 0.40505556662732056,
+          "library": "42",
+          "ref_activity": 2.3785184892710496,
+          "se_bound": 0.251490338970269,
+          "window": "wC"
+        }
+      ]
+    },
+    "6:7143859:C:A:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": -0.131718787240143,
+          "alt_minus_ref": -2.711389579432773,
+          "library": "31",
+          "ref_activity": 2.57967079219263,
+          "se_bound": 0.385036561453867,
+          "window": "wC"
+        }
+      ]
+    },
+    "7:105416560:C:A:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 1.3043709573969,
+          "alt_minus_ref": 0.10449147003948012,
+          "library": "42",
+          "ref_activity": 1.19987948735742,
+          "se_bound": 0.253466356209388,
+          "window": "wC"
+        }
+      ]
+    },
+    "7:139875230:C:T:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 3.97350842093203,
+          "alt_minus_ref": 3.275401628958681,
+          "library": "27",
+          "ref_activity": 0.698106791973349,
+          "se_bound": 0.1637905847656052,
+          "window": "wC"
+        }
+      ]
+    },
+    "7:27717716:G:C:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 5.231561871607781,
+          "alt_minus_ref": 0.3820231462357402,
+          "library": "42",
+          "ref_activity": 4.849538725372041,
+          "se_bound": 0.2007587655418366,
+          "window": "wC"
+        }
+      ]
+    },
+    "7:77026460:G:A:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 1.90025161463807,
+          "alt_minus_ref": 0.15695064393599,
+          "library": "42",
+          "ref_activity": 1.74330097070208,
+          "se_bound": 0.31140837242429986,
+          "window": "wC"
+        }
+      ]
+    },
+    "7:77169782:C:G:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": -0.09451175064745,
+          "alt_minus_ref": 0.170664228677969,
+          "library": "42",
+          "ref_activity": -0.265175979325419,
+          "se_bound": 0.388834579471604,
+          "window": "wC"
+        }
+      ]
+    },
+    "7:95070487:A:G:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": -0.0013710628934336,
+          "alt_minus_ref": -0.28675645483180656,
+          "library": "42",
+          "ref_activity": 0.285385391938373,
+          "se_bound": 0.390307402226394,
+          "window": "wC"
+        }
+      ]
+    },
+    "8:11720227:G:C:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 4.60673148677982,
+          "alt_minus_ref": -0.4962932106262805,
+          "library": "27,28",
+          "ref_activity": 5.1030246974061,
+          "se_bound": 0.1719519319568189,
+          "window": "wC"
+        }
+      ]
+    },
+    "8:130765818:C:T:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 0.798177869382102,
+          "alt_minus_ref": -0.41559228565333783,
+          "library": "41",
+          "ref_activity": 1.2137701550354398,
+          "se_bound": 0.2429319611294539,
+          "window": "wC"
+        }
+      ]
+    },
+    "8:42334511:G:C:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 0.9771737342008922,
+          "alt_minus_ref": 0.011371789901114204,
+          "library": "29,32",
+          "ref_activity": 0.965801944299778,
+          "se_bound": 0.303700793098866,
+          "window": "wC"
+        }
+      ]
+    },
+    "9:117085186:C:G:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 1.9001198918506697,
+          "alt_minus_ref": 0.3067089224287498,
+          "library": "31",
+          "ref_activity": 1.5934109694219198,
+          "se_bound": 0.221204343089928,
+          "window": "wC"
+        }
+      ]
+    },
+    "9:34988605:G:C:wC": {
+      "high_allele": "A",
+      "screen_pairs": [
+        {
+          "alt_activity": 4.52857476022422,
+          "alt_minus_ref": 2.3022992714430504,
+          "library": "42",
+          "ref_activity": 2.22627548878117,
+          "se_bound": 0.2116905338707929,
+          "window": "wC"
+        }
+      ]
+    },
+    "X:148621334:G:C:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 5.33776578493661,
+          "alt_minus_ref": -0.43750069400514136,
+          "library": "41",
+          "ref_activity": 5.775266478941751,
+          "se_bound": 0.2837013243603619,
+          "window": "wC"
+        }
+      ]
+    },
+    "X:2882380:A:G:wC": {
+      "high_allele": "R",
+      "screen_pairs": [
+        {
+          "alt_activity": 0.701814477594199,
+          "alt_minus_ref": -0.22798290374007502,
+          "library": "42",
+          "ref_activity": 0.929797381334274,
+          "se_bound": 0.314166928385877,
+          "window": "wC"
+        }
+      ]
+    }
+  },
+  "folds": [
+    {
+      "test": [
+        "10:121010256:A:G:wC",
+        "10:81164146:C:T:wC",
+        "11:75110589:A:G:wC",
+        "12:133337352:G:A:wC",
+        "12:52604451:A:G:wC",
+        "13:44389479:T:G:wC",
+        "14:103560996:A:T:wC",
+        "16:84228305:C:G:wC",
+        "17:31239645:C:T:wC",
+        "17:57365039:C:T:wC",
+        "18:43684365:G:C:wC",
+        "19:50836849:T:A:wC",
+        "1:230849886:T:G:wC",
+        "22:21369454:A:G:wC",
+        "2:207629904:G:A:wC",
+        "2:219272294:G:T:wC",
+        "2:44001185:C:T:wC",
+        "6:39111485:C:T:wC",
+        "7:105416560:C:A:wC",
+        "8:130765818:C:T:wC",
+        "X:148621334:G:C:wC"
+      ],
+      "train": [
+        "10:75928933:T:C:wC",
+        "10:95535240:C:A:wC",
+        "11:61595564:C:T:wC",
+        "11:76887140:G:A:wC",
+        "11:9336093:C:T:wC",
+        "11:94809826:C:T:wC",
+        "12:31226835:T:A:wC",
+        "12:53440779:C:T:wC",
+        "13:50432800:T:C:wC",
+        "14:106495830:G:A:wC",
+        "14:65796846:G:C:wC",
+        "15:102068658:G:A:wC",
+        "15:29077460:T:G:wC",
+        "15:55526886:C:T:wC",
+        "15:65714008:C:G:wC",
+        "15:83479349:T:C:wC",
+        "16:20687543:T:C:wC",
+        "16:3313726:G:C:wC",
+        "16:72088461:A:C:wC",
+        "17:3563339:C:T:wC",
+        "18:33077912:C:T:wC",
+        "18:56084054:T:C:wC",
+        "19:1493207:C:T:wC",
+        "19:18364800:G:C:wC",
+        "19:2841397:C:T:wC",
+        "19:4153566:A:G:wC",
+        "19:44488352:G:A:wC",
+        "1:11713563:G:A:wC",
+        "1:93426167:G:A:wC",
+        "20:42187297:G:A:wC",
+        "20:45319505:T:A:wC",
+        "20:45944659:G:C:wC",
+        "20:50108980:G:A:wC",
+        "20:5485337:G:A:wC",
+        "22:50742721:T:A:wC",
+        "2:191049403:G:A:wC",
+        "2:241510903:G:A:wC",
+        "3:100428356:A:G:wC",
+        "3:10328782:G:A:wC",
+        "3:108125614:C:T:wC",
+        "3:150066540:T:A:wC",
+        "3:169530823:G:A:wC",
+        "3:42306446:C:T:wC",
+        "3:48632756:A:C:wC",
+        "4:100065509:T:G:wC",
+        "4:48782249:T:C:wC",
+        "5:138775301:C:T:wC",
+        "5:150828014:G:A:wC",
+        "5:162936464:A:G:wC",
+        "5:176731452:G:T:wC",
+        "5:52405693:C:A:wC",
+        "5:76035067:G:A:wC",
+        "6:109625879:G:A:wC",
+        "6:150263083:T:G:wC",
+        "6:167506274:A:G:wC",
+        "6:49524446:T:C:wC",
+        "6:7143859:C:A:wC",
+        "7:139875230:C:T:wC",
+        "7:77026460:G:A:wC",
+        "8:11720227:G:C:wC",
+        "8:42334511:G:C:wC",
+        "9:117085186:C:G:wC",
+        "9:34988605:G:C:wC",
+        "X:2882380:A:G:wC"
+      ],
+      "validation": [
+        "14:65175364:A:C:wC",
+        "14:78023519:C:G:wC",
+        "15:90670057:C:T:wC",
+        "16:193224:G:A:wC",
+        "18:3596818:T:A:wC",
+        "19:10347084:T:C:wC",
+        "19:2395960:T:C:wC",
+        "1:209824707:A:T:wC",
+        "1:211556131:C:G:wC",
+        "20:61464184:C:T:wC",
+        "2:224874874:G:A:wC",
+        "2:47630213:T:C:wC",
+        "5:140699881:G:C:wC",
+        "7:27717716:G:C:wC",
+        "7:77169782:C:G:wC",
+        "7:95070487:A:G:wC"
+      ]
+    },
+    {
+      "test": [
+        "10:95535240:C:A:wC",
+        "12:31226835:T:A:wC",
+        "14:65175364:A:C:wC",
+        "18:3596818:T:A:wC",
+        "19:1493207:C:T:wC",
+        "19:2395960:T:C:wC",
+        "19:4153566:A:G:wC",
+        "1:209824707:A:T:wC",
+        "1:93426167:G:A:wC",
+        "20:42187297:G:A:wC",
+        "20:5485337:G:A:wC",
+        "2:191049403:G:A:wC",
+        "3:100428356:A:G:wC",
+        "3:150066540:T:A:wC",
+        "3:169530823:G:A:wC",
+        "5:138775301:C:T:wC",
+        "5:140699881:G:C:wC",
+        "6:167506274:A:G:wC",
+        "7:139875230:C:T:wC",
+        "7:77169782:C:G:wC"
+      ],
+      "train": [
+        "10:121010256:A:G:wC",
+        "10:81164146:C:T:wC",
+        "11:61595564:C:T:wC",
+        "11:75110589:A:G:wC",
+        "11:76887140:G:A:wC",
+        "11:94809826:C:T:wC",
+        "12:133337352:G:A:wC",
+        "12:53440779:C:T:wC",
+        "13:44389479:T:G:wC",
+        "13:50432800:T:C:wC",
+        "14:103560996:A:T:wC",
+        "14:65796846:G:C:wC",
+        "15:102068658:G:A:wC",
+        "15:29077460:T:G:wC",
+        "15:55526886:C:T:wC",
+        "15:65714008:C:G:wC",
+        "15:83479349:T:C:wC",
+        "16:193224:G:A:wC",
+        "16:20687543:T:C:wC",
+        "16:3313726:G:C:wC",
+        "16:72088461:A:C:wC",
+        "16:84228305:C:G:wC",
+        "17:3563339:C:T:wC",
+        "17:57365039:C:T:wC",
+        "18:33077912:C:T:wC",
+        "18:43684365:G:C:wC",
+        "18:56084054:T:C:wC",
+        "19:10347084:T:C:wC",
+        "19:2841397:C:T:wC",
+        "19:44488352:G:A:wC",
+        "1:11713563:G:A:wC",
+        "1:211556131:C:G:wC",
+        "1:230849886:T:G:wC",
+        "20:45319505:T:A:wC",
+        "20:45944659:G:C:wC",
+        "20:61464184:C:T:wC",
+        "22:21369454:A:G:wC",
+        "2:207629904:G:A:wC",
+        "2:224874874:G:A:wC",
+        "2:241510903:G:A:wC",
+        "2:44001185:C:T:wC",
+        "2:47630213:T:C:wC",
+        "3:10328782:G:A:wC",
+        "3:108125614:C:T:wC",
+        "3:48632756:A:C:wC",
+        "4:100065509:T:G:wC",
+        "4:48782249:T:C:wC",
+        "5:150828014:G:A:wC",
+        "5:52405693:C:A:wC",
+        "5:76035067:G:A:wC",
+        "6:109625879:G:A:wC",
+        "6:39111485:C:T:wC",
+        "6:49524446:T:C:wC",
+        "6:7143859:C:A:wC",
+        "7:105416560:C:A:wC",
+        "7:27717716:G:C:wC",
+        "7:77026460:G:A:wC",
+        "8:11720227:G:C:wC",
+        "8:130765818:C:T:wC",
+        "8:42334511:G:C:wC",
+        "9:117085186:C:G:wC",
+        "9:34988605:G:C:wC",
+        "X:148621334:G:C:wC",
+        "X:2882380:A:G:wC"
+      ],
+      "validation": [
+        "10:75928933:T:C:wC",
+        "11:9336093:C:T:wC",
+        "12:52604451:A:G:wC",
+        "14:106495830:G:A:wC",
+        "14:78023519:C:G:wC",
+        "15:90670057:C:T:wC",
+        "17:31239645:C:T:wC",
+        "19:18364800:G:C:wC",
+        "19:50836849:T:A:wC",
+        "20:50108980:G:A:wC",
+        "22:50742721:T:A:wC",
+        "2:219272294:G:T:wC",
+        "3:42306446:C:T:wC",
+        "5:162936464:A:G:wC",
+        "5:176731452:G:T:wC",
+        "6:150263083:T:G:wC",
+        "7:95070487:A:G:wC"
+      ]
+    },
+    {
+      "test": [
+        "12:53440779:C:T:wC",
+        "15:29077460:T:G:wC",
+        "15:55526886:C:T:wC",
+        "15:65714008:C:G:wC",
+        "16:20687543:T:C:wC",
+        "17:3563339:C:T:wC",
+        "19:10347084:T:C:wC",
+        "1:11713563:G:A:wC",
+        "20:45944659:G:C:wC",
+        "2:241510903:G:A:wC",
+        "2:47630213:T:C:wC",
+        "3:42306446:C:T:wC",
+        "4:100065509:T:G:wC",
+        "5:150828014:G:A:wC",
+        "5:162936464:A:G:wC",
+        "6:109625879:G:A:wC",
+        "6:49524446:T:C:wC",
+        "7:27717716:G:C:wC",
+        "7:95070487:A:G:wC",
+        "8:42334511:G:C:wC"
+      ],
+      "train": [
+        "10:121010256:A:G:wC",
+        "10:75928933:T:C:wC",
+        "10:95535240:C:A:wC",
+        "11:61595564:C:T:wC",
+        "11:75110589:A:G:wC",
+        "11:76887140:G:A:wC",
+        "11:9336093:C:T:wC",
+        "11:94809826:C:T:wC",
+        "12:133337352:G:A:wC",
+        "12:52604451:A:G:wC",
+        "13:44389479:T:G:wC",
+        "13:50432800:T:C:wC",
+        "14:103560996:A:T:wC",
+        "14:106495830:G:A:wC",
+        "14:65175364:A:C:wC",
+        "14:65796846:G:C:wC",
+        "14:78023519:C:G:wC",
+        "15:102068658:G:A:wC",
+        "15:90670057:C:T:wC",
+        "16:193224:G:A:wC",
+        "16:3313726:G:C:wC",
+        "16:84228305:C:G:wC",
+        "17:31239645:C:T:wC",
+        "17:57365039:C:T:wC",
+        "18:3596818:T:A:wC",
+        "18:43684365:G:C:wC",
+        "18:56084054:T:C:wC",
+        "19:1493207:C:T:wC",
+        "19:18364800:G:C:wC",
+        "19:2841397:C:T:wC",
+        "19:4153566:A:G:wC",
+        "19:50836849:T:A:wC",
+        "1:209824707:A:T:wC",
+        "1:211556131:C:G:wC",
+        "1:230849886:T:G:wC",
+        "1:93426167:G:A:wC",
+        "20:42187297:G:A:wC",
+        "20:45319505:T:A:wC",
+        "20:50108980:G:A:wC",
+        "20:5485337:G:A:wC",
+        "22:50742721:T:A:wC",
+        "2:191049403:G:A:wC",
+        "2:207629904:G:A:wC",
+        "2:224874874:G:A:wC",
+        "2:44001185:C:T:wC",
+        "3:100428356:A:G:wC",
+        "3:10328782:G:A:wC",
+        "3:108125614:C:T:wC",
+        "3:169530823:G:A:wC",
+        "3:48632756:A:C:wC",
+        "4:48782249:T:C:wC",
+        "5:138775301:C:T:wC",
+        "5:140699881:G:C:wC",
+        "5:176731452:G:T:wC",
+        "5:76035067:G:A:wC",
+        "6:150263083:T:G:wC",
+        "6:167506274:A:G:wC",
+        "6:39111485:C:T:wC",
+        "7:105416560:C:A:wC",
+        "7:77169782:C:G:wC",
+        "9:117085186:C:G:wC",
+        "9:34988605:G:C:wC",
+        "X:148621334:G:C:wC",
+        "X:2882380:A:G:wC"
+      ],
+      "validation": [
+        "10:81164146:C:T:wC",
+        "12:31226835:T:A:wC",
+        "15:83479349:T:C:wC",
+        "16:72088461:A:C:wC",
+        "18:33077912:C:T:wC",
+        "19:2395960:T:C:wC",
+        "19:44488352:G:A:wC",
+        "20:61464184:C:T:wC",
+        "22:21369454:A:G:wC",
+        "2:219272294:G:T:wC",
+        "3:150066540:T:A:wC",
+        "5:52405693:C:A:wC",
+        "6:7143859:C:A:wC",
+        "7:139875230:C:T:wC",
+        "7:77026460:G:A:wC",
+        "8:11720227:G:C:wC",
+        "8:130765818:C:T:wC"
+      ]
+    },
+    {
+      "test": [
+        "11:61595564:C:T:wC",
+        "11:76887140:G:A:wC",
+        "11:94809826:C:T:wC",
+        "13:50432800:T:C:wC",
+        "15:102068658:G:A:wC",
+        "18:33077912:C:T:wC",
+        "19:18364800:G:C:wC",
+        "19:2841397:C:T:wC",
+        "20:45319505:T:A:wC",
+        "20:50108980:G:A:wC",
+        "22:50742721:T:A:wC",
+        "2:224874874:G:A:wC",
+        "3:108125614:C:T:wC",
+        "4:48782249:T:C:wC",
+        "5:176731452:G:T:wC",
+        "5:76035067:G:A:wC",
+        "6:150263083:T:G:wC",
+        "7:77026460:G:A:wC",
+        "8:11720227:G:C:wC",
+        "9:117085186:C:G:wC"
+      ],
+      "train": [
+        "10:121010256:A:G:wC",
+        "10:75928933:T:C:wC",
+        "10:95535240:C:A:wC",
+        "11:75110589:A:G:wC",
+        "11:9336093:C:T:wC",
+        "12:133337352:G:A:wC",
+        "12:52604451:A:G:wC",
+        "12:53440779:C:T:wC",
+        "14:103560996:A:T:wC",
+        "14:106495830:G:A:wC",
+        "14:65175364:A:C:wC",
+        "14:78023519:C:G:wC",
+        "15:29077460:T:G:wC",
+        "15:55526886:C:T:wC",
+        "15:65714008:C:G:wC",
+        "15:83479349:T:C:wC",
+        "16:193224:G:A:wC",
+        "16:20687543:T:C:wC",
+        "16:3313726:G:C:wC",
+        "16:72088461:A:C:wC",
+        "16:84228305:C:G:wC",
+        "18:3596818:T:A:wC",
+        "18:43684365:G:C:wC",
+        "18:56084054:T:C:wC",
+        "19:10347084:T:C:wC",
+        "19:1493207:C:T:wC",
+        "19:2395960:T:C:wC",
+        "19:4153566:A:G:wC",
+        "19:44488352:G:A:wC",
+        "19:50836849:T:A:wC",
+        "1:11713563:G:A:wC",
+        "1:209824707:A:T:wC",
+        "1:211556131:C:G:wC",
+        "1:230849886:T:G:wC",
+        "1:93426167:G:A:wC",
+        "20:42187297:G:A:wC",
+        "20:5485337:G:A:wC",
+        "20:61464184:C:T:wC",
+        "22:21369454:A:G:wC",
+        "2:191049403:G:A:wC",
+        "2:207629904:G:A:wC",
+        "2:219272294:G:T:wC",
+        "2:241510903:G:A:wC",
+        "2:44001185:C:T:wC",
+        "2:47630213:T:C:wC",
+        "3:100428356:A:G:wC",
+        "3:150066540:T:A:wC",
+        "3:169530823:G:A:wC",
+        "3:42306446:C:T:wC",
+        "4:100065509:T:G:wC",
+        "5:138775301:C:T:wC",
+        "5:140699881:G:C:wC",
+        "5:150828014:G:A:wC",
+        "5:52405693:C:A:wC",
+        "6:167506274:A:G:wC",
+        "6:39111485:C:T:wC",
+        "6:49524446:T:C:wC",
+        "7:105416560:C:A:wC",
+        "7:139875230:C:T:wC",
+        "7:27717716:G:C:wC",
+        "7:77169782:C:G:wC",
+        "7:95070487:A:G:wC",
+        "8:42334511:G:C:wC",
+        "X:148621334:G:C:wC"
+      ],
+      "validation": [
+        "10:81164146:C:T:wC",
+        "12:31226835:T:A:wC",
+        "13:44389479:T:G:wC",
+        "14:65796846:G:C:wC",
+        "15:90670057:C:T:wC",
+        "17:31239645:C:T:wC",
+        "17:3563339:C:T:wC",
+        "17:57365039:C:T:wC",
+        "20:45944659:G:C:wC",
+        "3:10328782:G:A:wC",
+        "3:48632756:A:C:wC",
+        "5:162936464:A:G:wC",
+        "6:109625879:G:A:wC",
+        "6:7143859:C:A:wC",
+        "8:130765818:C:T:wC",
+        "9:34988605:G:C:wC",
+        "X:2882380:A:G:wC"
+      ]
+    },
+    {
+      "test": [
+        "10:75928933:T:C:wC",
+        "11:9336093:C:T:wC",
+        "14:106495830:G:A:wC",
+        "14:65796846:G:C:wC",
+        "14:78023519:C:G:wC",
+        "15:83479349:T:C:wC",
+        "15:90670057:C:T:wC",
+        "16:193224:G:A:wC",
+        "16:3313726:G:C:wC",
+        "16:72088461:A:C:wC",
+        "18:56084054:T:C:wC",
+        "19:44488352:G:A:wC",
+        "1:211556131:C:G:wC",
+        "20:61464184:C:T:wC",
+        "3:10328782:G:A:wC",
+        "3:48632756:A:C:wC",
+        "5:52405693:C:A:wC",
+        "6:7143859:C:A:wC",
+        "9:34988605:G:C:wC",
+        "X:2882380:A:G:wC"
+      ],
+      "train": [
+        "10:121010256:A:G:wC",
+        "10:95535240:C:A:wC",
+        "11:61595564:C:T:wC",
+        "11:75110589:A:G:wC",
+        "11:76887140:G:A:wC",
+        "11:94809826:C:T:wC",
+        "12:133337352:G:A:wC",
+        "12:31226835:T:A:wC",
+        "12:52604451:A:G:wC",
+        "12:53440779:C:T:wC",
+        "13:44389479:T:G:wC",
+        "13:50432800:T:C:wC",
+        "14:65175364:A:C:wC",
+        "15:29077460:T:G:wC",
+        "15:55526886:C:T:wC",
+        "15:65714008:C:G:wC",
+        "16:20687543:T:C:wC",
+        "16:84228305:C:G:wC",
+        "17:31239645:C:T:wC",
+        "17:3563339:C:T:wC",
+        "17:57365039:C:T:wC",
+        "18:3596818:T:A:wC",
+        "18:43684365:G:C:wC",
+        "19:10347084:T:C:wC",
+        "19:1493207:C:T:wC",
+        "19:18364800:G:C:wC",
+        "19:2395960:T:C:wC",
+        "19:4153566:A:G:wC",
+        "19:50836849:T:A:wC",
+        "1:11713563:G:A:wC",
+        "1:209824707:A:T:wC",
+        "20:42187297:G:A:wC",
+        "20:45319505:T:A:wC",
+        "20:45944659:G:C:wC",
+        "20:50108980:G:A:wC",
+        "20:5485337:G:A:wC",
+        "22:50742721:T:A:wC",
+        "2:191049403:G:A:wC",
+        "2:207629904:G:A:wC",
+        "2:219272294:G:T:wC",
+        "2:224874874:G:A:wC",
+        "2:241510903:G:A:wC",
+        "2:44001185:C:T:wC",
+        "3:108125614:C:T:wC",
+        "3:150066540:T:A:wC",
+        "3:169530823:G:A:wC",
+        "3:42306446:C:T:wC",
+        "4:48782249:T:C:wC",
+        "5:138775301:C:T:wC",
+        "5:140699881:G:C:wC",
+        "5:150828014:G:A:wC",
+        "5:176731452:G:T:wC",
+        "5:76035067:G:A:wC",
+        "6:109625879:G:A:wC",
+        "6:150263083:T:G:wC",
+        "6:39111485:C:T:wC",
+        "6:49524446:T:C:wC",
+        "7:139875230:C:T:wC",
+        "7:77026460:G:A:wC",
+        "7:77169782:C:G:wC",
+        "7:95070487:A:G:wC",
+        "8:11720227:G:C:wC",
+        "8:130765818:C:T:wC",
+        "9:117085186:C:G:wC"
+      ],
+      "validation": [
+        "10:81164146:C:T:wC",
+        "14:103560996:A:T:wC",
+        "15:102068658:G:A:wC",
+        "18:33077912:C:T:wC",
+        "19:2841397:C:T:wC",
+        "1:230849886:T:G:wC",
+        "1:93426167:G:A:wC",
+        "22:21369454:A:G:wC",
+        "2:47630213:T:C:wC",
+        "3:100428356:A:G:wC",
+        "4:100065509:T:G:wC",
+        "5:162936464:A:G:wC",
+        "6:167506274:A:G:wC",
+        "7:105416560:C:A:wC",
+        "7:27717716:G:C:wC",
+        "8:42334511:G:C:wC",
+        "X:148621334:G:C:wC"
+      ]
+    }
+  ],
+  "groups": {
+    "10:121010256:A:G:wC": "10:121010256:A:G:wC",
+    "10:75928933:T:C:wC": "10:75928933:T:C:wC",
+    "10:81164146:C:T:wC": "10:81164146:C:T:wC",
+    "10:95535240:C:A:wC": "10:95535240:C:A:wC",
+    "11:308059:T:C:wC:Alt_11:308065:T:C": "11:308059:T:C:wC:Alt_11:308065:T:C",
+    "11:3663422:A:G:wC": "11:3663422:A:G:wC",
+    "11:3855868:C:T:wC:Alt_11:3855917:C": "11:3855868:C:T:wC:Alt_11:3855917:C",
+    "11:61595564:C:T:wC": "11:61595564:C:T:wC",
+    "11:75110589:A:G:wC": "11:75110589:A:G:wC",
+    "11:76887140:G:A:wC": "11:76887140:G:A:wC",
+    "11:9336093:C:T:wC": "11:9336093:C:T:wC",
+    "11:94809826:C:T:wC": "11:94809826:C:T:wC",
+    "12:126467943:G:A:wC": "12:126467943:G:A:wC",
+    "12:133337352:G:A:wC": "12:133337352:G:A:wC",
+    "12:31226835:T:A:wC": "12:31226835:T:A:wC",
+    "12:52604451:A:G:wC": "12:52604451:A:G:wC",
+    "12:53440779:C:T:wC": "12:53440779:C:T:wC",
+    "13:44389479:T:G:wC": "13:44389479:T:G:wC",
+    "13:50432800:T:C:wC": "13:50432800:T:C:wC",
+    "14:103560996:A:T:wC": "14:103560996:A:T:wC",
+    "14:106495830:G:A:wC": "14:106495830:G:A:wC",
+    "14:65175364:A:C:wC": "14:65175364:A:C:wC",
+    "14:65796846:G:C:wC": "14:65796846:G:C:wC",
+    "14:78023519:C:G:wC": "14:78023519:C:G:wC",
+    "15:102068658:G:A:wC": "15:102068658:G:A:wC",
+    "15:29077460:T:G:wC": "15:29077460:T:G:wC",
+    "15:55526886:C:T:wC": "15:55526886:C:T:wC",
+    "15:65714008:C:G:wC": "15:65714008:C:G:wC",
+    "15:83479349:T:C:wC": "15:83479349:T:C:wC",
+    "15:90670057:C:T:wC": "15:90670057:C:T:wC",
+    "15:96714746:T:G:wC": "15:96714746:T:G:wC",
+    "16:193224:G:A:wC": "16:193224:G:A:wC",
+    "16:20687543:T:C:wC": "16:20687543:T:C:wC",
+    "16:3313726:G:C:wC": "16:3313726:G:C:wC",
+    "16:333146:C:T:wC": "16:333146:C:T:wC",
+    "16:72088461:A:C:wC": "16:72088461:A:C:wC",
+    "16:84228305:C:G:wC": "16:84228305:C:G:wC",
+    "17:31239645:C:T:wC": "17:31239645:C:T:wC",
+    "17:3563339:C:T:wC": "17:3563339:C:T:wC",
+    "17:57365039:C:T:wC": "17:57365039:C:T:wC",
+    "18:33077912:C:T:wC": "18:33077912:C:T:wC",
+    "18:3596818:T:A:wC": "18:3596818:T:A:wC",
+    "18:43684365:G:C:wC": "18:43684365:G:C:wC",
+    "18:56084054:T:C:wC": "18:56084054:T:C:wC",
+    "19:10347084:T:C:wC": "19:10347084:T:C:wC",
+    "19:1493207:C:T:wC": "19:1493207:C:T:wC",
+    "19:18364800:G:C:wC": "19:18364800:G:C:wC",
+    "19:2395960:T:C:wC": "19:2395960:T:C:wC",
+    "19:2841397:C:T:wC": "19:2841397:C:T:wC",
+    "19:36605875:G:T:wC": "19:36605875:G:T:wC",
+    "19:4153566:A:G:wC": "19:4153566:A:G:wC",
+    "19:44488352:G:A:wC": "19:44488352:G:A:wC",
+    "19:50836849:T:A:wC": "19:50836849:T:A:wC",
+    "19:53360976:C:G:wC": "19:53360976:C:G:wC",
+    "19:58662235:C:T:wC:Alt_19:58662254:T:C": "19:58662235:C:T:wC:Alt_19:58662254:T:C",
+    "19:632675:C:T:wC": "19:632675:C:T:wC",
+    "1:11713563:G:A:wC": "1:11713563:G:A:wC",
+    "1:12046063:G:T:wC:Alt_1:12046089:G": "1:12046063:G:T:wC:Alt_1:12046089:G",
+    "1:209824707:A:T:wC": "1:209824707:A:T:wC",
+    "1:211556131:C:G:wC": "1:211556131:C:G:wC",
+    "1:230849886:T:G:wC": "1:230849886:T:G:wC",
+    "1:86174772:T:C:wC:Alt_1:86174814:T:C": "1:86174772:T:C:wC:Alt_1:86174814:T:C",
+    "1:901559:G:A:wR:Alt_1:901607:C:G": "1:901559:G:A:wR:Alt_1:901607:C:G",
+    "1:93426167:G:A:wC": "1:93426167:G:A:wC",
+    "20:42187297:G:A:wC": "20:42187297:G:A:wC",
+    "20:45319505:T:A:wC": "20:45319505:T:A:wC",
+    "20:45944659:G:C:wC": "20:45944659:G:C:wC",
+    "20:50108980:G:A:wC": "20:50108980:G:A:wC",
+    "20:5485337:G:A:wC": "20:5485337:G:A:wC",
+    "20:61464184:C:T:wC": "20:61464184:C:T:wC",
+    "21:37572401:T:G:wC:Alt_21:37572412:T:C": "21:37572401:T:G:wC:Alt_21:37572412:T:C",
+    "22:19132380:A:T:wC:Alt_22:19132385:G": "22:19132380:A:T:wC:Alt_22:19132385:G",
+    "22:21369454:A:G:wC": "22:21369454:A:G:wC",
+    "22:42466980:A:T:wC": "22:42466980:A:T:wC",
+    "22:50742721:T:A:wC": "22:50742721:T:A:wC",
+    "2:191049403:G:A:wC": "2:191049403:G:A:wC",
+    "2:207629904:G:A:wC": "2:207629904:G:A:wC",
+    "2:219272294:G:T:wC": "2:219272294:G:T:wC",
+    "2:224874874:G:A:wC": "2:224874874:G:A:wC",
+    "2:241510903:G:A:wC": "2:241510903:G:A:wC",
+    "2:44001185:C:T:wC": "2:44001185:C:T:wC",
+    "2:47630213:T:C:wC": "2:47630213:T:C:wC",
+    "2:48954905:T:C:wC": "2:48954905:T:C:wC",
+    "3:100428356:A:G:wC": "3:100428356:A:G:wC",
+    "3:10328782:G:A:wC": "3:10328782:G:A:wC",
+    "3:108125614:C:T:wC": "3:108125614:C:T:wC",
+    "3:150066540:T:A:wC": "3:150066540:T:A:wC",
+    "3:169530823:G:A:wC": "3:169530823:G:A:wC",
+    "3:42306446:C:T:wC": "3:42306446:C:T:wC",
+    "3:48632756:A:C:wC": "3:48632756:A:C:wC",
+    "4:100065509:T:G:wC": "4:100065509:T:G:wC",
+    "4:187112629:G:C:wC": "4:187112629:G:C:wC",
+    "4:48782249:T:C:wC": "4:48782249:T:C:wC",
+    "4:6697673:T:C:wC": "4:6697673:T:C:wC",
+    "5:138775301:C:T:wC": "5:138775301:C:T:wC",
+    "5:140699881:G:C:wC": "5:140699881:G:C:wC",
+    "5:150828014:G:A:wC": "5:150828014:G:A:wC",
+    "5:162936464:A:G:wC": "5:162936464:A:G:wC",
+    "5:176731452:G:T:wC": "5:176731452:G:T:wC",
+    "5:52405693:C:A:wC": "5:52405693:C:A:wC",
+    "5:76035067:G:A:wC": "5:76035067:G:A:wC",
+    "5:95163437:A:G:wL:Alt_5:95163449:G": "5:95163437:A:G:wL:Alt_5:95163449:G",
+    "6:109625879:G:A:wC": "6:109625879:G:A:wC",
+    "6:127839843:A:C:wC": "6:127839843:A:C:wC",
+    "6:150263083:T:G:wC": "6:150263083:T:G:wC",
+    "6:160560880:CATG:C:wC:Alt_6:160560897:CTGGTAAGT:C": "6:160560880:CATG:C:wC:Alt_6:160560897:CTGGTAAGT:C",
+    "6:167506274:A:G:wC": "6:167506274:A:G:wC",
+    "6:39111485:C:T:wC": "6:39111485:C:T:wC",
+    "6:41924998:C:G:wX:Alt_6:41925159:G": "6:41924998:C:G:wX:Alt_6:41925159:G",
+    "6:42672407:T:C:wC": "6:42672407:T:C:wC",
+    "6:49524446:T:C:wC": "6:49524446:T:C:wC",
+    "6:7143859:C:A:wC": "6:7143859:C:A:wC",
+    "7:105416560:C:A:wC": "7:105416560:C:A:wC",
+    "7:139875230:C:T:wC": "7:139875230:C:T:wC",
+    "7:19145326:T:C:wC:Alt_7:19145340:A:G": "7:19145326:T:C:wC:Alt_7:19145340:A:G",
+    "7:27717716:G:C:wC": "7:27717716:G:C:wC",
+    "7:38384564:C:T:wR:Alt_7:38384577:G": "7:38384564:C:T:wR:Alt_7:38384577:G",
+    "7:77026460:G:A:wC": "7:77026460:G:A:wC",
+    "7:77169782:C:G:wC": "7:77169782:C:G:wC",
+    "7:95070487:A:G:wC": "7:95070487:A:G:wC",
+    "8:11720227:G:C:wC": "8:11720227:G:C:wC",
+    "8:130765818:C:T:wC": "8:130765818:C:T:wC",
+    "8:42334511:G:C:wC": "8:42334511:G:C:wC",
+    "9:117085186:C:G:wC": "9:117085186:C:G:wC",
+    "9:34988605:G:C:wC": "9:34988605:G:C:wC",
+    "9:4763368:C:A:wL:Alt_9:4763491:G": "9:4763368:C:A:wL:Alt_9:4763491:G",
+    "X:148621334:G:C:wC": "X:148621334:G:C:wC",
+    "X:2882380:A:G:wC": "X:2882380:A:G:wC"
+  },
+  "overlap_links": [],
+  "quartets_sha256": "85716d37f8a61490099c0d70875d833bd7ad3c3fb05161e91eea4a778ce1b21e",
+  "reserved_designs": [
+    "11:308059:T:C:wC:Alt_11:308065:T:C",
+    "11:3855868:C:T:wC:Alt_11:3855917:C",
+    "19:58662235:C:T:wC:Alt_19:58662254:T:C",
+    "1:12046063:G:T:wC:Alt_1:12046089:G",
+    "1:86174772:T:C:wC:Alt_1:86174814:T:C",
+    "1:901559:G:A:wR:Alt_1:901607:C:G",
+    "21:37572401:T:G:wC:Alt_21:37572412:T:C",
+    "22:19132380:A:T:wC:Alt_22:19132385:G",
+    "5:95163437:A:G:wL:Alt_5:95163449:G",
+    "6:160560880:CATG:C:wC:Alt_6:160560897:CTGGTAAGT:C",
+    "6:41924998:C:G:wX:Alt_6:41925159:G",
+    "7:19145326:T:C:wC:Alt_7:19145340:A:G",
+    "7:38384564:C:T:wR:Alt_7:38384577:G",
+    "9:4763368:C:A:wL:Alt_9:4763491:G"
+  ],
+  "reserved_exclusions": [],
+  "screen_md5": "a1b36bb5e270b6414e74f2a83ea47e5d",
+  "seed": 4762
+}

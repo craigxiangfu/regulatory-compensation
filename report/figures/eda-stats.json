@@ -1,0 +1,35 @@
+{
+  "error_model": "Independent Gaussian marginal errors in all four states; covariance unavailable. Shared parent errors cancel only in within-locus centered contrasts, not absolute I or tests against zero. Threshold exceedance is pointwise, without multiple-testing correction.",
+  "quartets_sha256": "85716d37f8a61490099c0d70875d833bd7ad3c3fb05161e91eea4a778ce1b21e",
+  "split_sha256": "2dd0151376540ddf9d35633d562b3e9431cbbcfd6e1bd6c266bfb9bcd0a3bf70",
+  "generator_sha256": "6a8f7826e76b2c67d2919aa7cbfbeeecac1c0732fa6b0db84be18234f3ec939d",
+  "raw_quartet_rows_in_table": 136052,
+  "oriented_elements": 101,
+  "candidates_total": 60267,
+  "candidates_per_element_median": 597.0,
+  "candidates_per_element_min": 578,
+  "candidates_per_element_max": 597,
+  "D_median": 0.6348126143696708,
+  "D_iqr": [
+    0.156392198664145,
+    1.403033668327501
+  ],
+  "frac_D_below_threshold": 0.27722772277227725,
+  "eligible_elements": 63,
+  "dH_sd": 0.5840447024592658,
+  "dL_sd": 0.5272135235962933,
+  "I_sd": 0.462846977566022,
+  "I_median_abs": 0.187504144000736,
+  "I_median_SE": 0.22259420340947147,
+  "frac_I_beyond_2se": 0.1529195081885609,
+  "corr_dH_dL": 0.6573783762383738,
+  "dH_dL_sign_disagree": 0.31018633746494767,
+  "pca_var_explained": [
+    0.10185200935872611,
+    0.07570291665622124,
+    0.05413584523745942
+  ],
+  "pc1_fold_anova_eta2": 0.007600819866096065,
+  "corr_pc1_D": -0.07016296638478747,
+  "corr_pc1_gc": 0.9842231867725425
+}

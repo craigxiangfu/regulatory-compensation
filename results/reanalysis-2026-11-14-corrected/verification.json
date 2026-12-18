@@ -1,0 +1,300 @@
+{
+  "data": {
+    "complete_quartets": 68026,
+    "dense_elements": 114,
+    "oriented_elements": 101,
+    "oriented_quartets": 60267,
+    "distinct_constructs": 120736,
+    "eligible_elements": 63,
+    "median_gap": 0.6348126143696708,
+    "gap_iqr": [
+      0.156392198664145,
+      1.403033668327501
+    ],
+    "median_parent_gap_independent_se": 0.1428621320082404,
+    "median_parent_gap_conservative_se": 0.202037391716828
+  },
+  "interaction_uncertainty": {
+    "observed_sd": 0.46284697756602194,
+    "edited_only_median_se": 0.1564780341972172,
+    "all_four_median_se": 0.22259420340947147,
+    "edited_only_fraction_past_1_96": 0.2751588763336486,
+    "all_four_fraction_past_1_96": 0.1529195081885609,
+    "assumption": "Independent marginal errors; covariance is unavailable. Four-state errors apply to absolute interaction; shared parent errors cancel in within-locus rankings."
+  },
+  "pca": {
+    "pc1_explained_variance": 0.10185200935872625,
+    "absolute_gc_correlation": 0.9842231867725425,
+    "fold_eta_squared": 0.007600819866096176
+  },
+  "conditional_noise_and_ceiling": {
+    "recorded_conditional_neutral_utility": -0.08028510911923525,
+    "independent_four_state_expected_neutral_utility": -0.10921623148319677,
+    "recorded_attenuation_number": 0.5047509227973158,
+    "within_locus_pearson_attenuation_without_shared_parent_noise": 0.7546100438664691,
+    "caveat": "Sensitivity estimates, not corrected biological outcomes or Spearman ceilings. Parents set to observed values as plug-in latent means."
+  },
+  "measured_oracle_utility": 0.7490377164794223,
+  "prediction_rows_independently_read": 361602,
+  "gamma025_vs_gamma1": {
+    "activity": {
+      "delta": 0.12404642973795552,
+      "ci95": [
+        0.033602267826961275,
+        0.23117638970536414
+      ]
+    },
+    "aware": {
+      "delta": 0.07074216834574443,
+      "ci95": [
+        -0.016894116123883567,
+        0.172597956365922
+      ]
+    }
+  },
+  "recomputed_main": {
+    "restoration": {
+      "activity": 0.044198790314245284,
+      "aware": 0.037095540676733436,
+      "delta": -0.007103249637511844,
+      "ci95": [
+        -0.05048975407642698,
+        0.02965101863464759
+      ],
+      "units": 63
+    },
+    "disturbance": {
+      "activity": 0.5140470795271955,
+      "aware": 0.5060171952461572,
+      "delta": -0.008029884281038216,
+      "ci95": [
+        -0.042303426527476214,
+        0.024720464274705513
+      ],
+      "units": 63
+    },
+    "gap_closure": {
+      "activity": 0.0934379392155454,
+      "aware": 0.0940201226565834,
+      "delta": 0.0005821834410379884,
+      "ci95": [
+        -0.03056312134622834,
+        0.030367406104865092
+      ],
+      "units": 63
+    },
+    "utility": {
+      "activity": -0.42060914031165014,
+      "aware": -0.41199707258957396,
+      "delta": 0.0086120677220762,
+      "ci95": [
+        -0.040923057582290805,
+        0.05707902430812485
+      ],
+      "units": 63
+    },
+    "interaction_mae": {
+      "activity": 0.2971937679398376,
+      "aware": 0.2969936141673829,
+      "delta": -0.00020015377245463265,
+      "ci95": [
+        -0.0014236722867146873,
+        0.0010655986506937119
+      ],
+      "units": 101
+    },
+    "spearman": {
+      "activity": 0.0540484251449071,
+      "aware": 0.05695955482594126,
+      "delta": 0.002911129681034169,
+      "ci95": [
+        -0.004109416401325418,
+        0.010412765469026182
+      ],
+      "units": 101
+    },
+    "pearson": {
+      "activity": 0.14235192324552465,
+      "aware": 0.14699050295321048,
+      "delta": 0.004638579707685814,
+      "ci95": [
+        -0.0025320371207500445,
+        0.01188567070011377
+      ],
+      "units": 101
+    }
+  },
+  "anchored_intervals": {
+    "total_validation": 144,
+    "validation_excluding_zero": 14,
+    "primary_restoration_utility": [
+      {
+        "fold": 0,
+        "strength": 0.01,
+        "metric": "top5_restoration",
+        "contrast": "aware_minus_activity",
+        "difference": 0.035116787091851225,
+        "lower95": -0.0013067819981998732,
+        "upper95": 0.07022096611248105
+      },
+      {
+        "fold": 0,
+        "strength": 0.01,
+        "metric": "top5_restoration",
+        "contrast": "anchor_effect_aware",
+        "difference": 0.03790930795470877,
+        "lower95": -0.026112290759013175,
+        "upper95": 0.1471509204125288
+      },
+      {
+        "fold": 0,
+        "strength": 0.01,
+        "metric": "top5_utility",
+        "contrast": "aware_minus_activity",
+        "difference": 0.07324892384931445,
+        "lower95": -0.0002550984546542113,
+        "upper95": 0.16512937310876113
+      },
+      {
+        "fold": 0,
+        "strength": 0.01,
+        "metric": "top5_utility",
+        "contrast": "anchor_effect_aware",
+        "difference": 0.10829261255760987,
+        "lower95": -0.019789737290185357,
+        "upper95": 0.2702493416104052
+      },
+      {
+        "fold": 1,
+        "strength": 0.01,
+        "metric": "top5_restoration",
+        "contrast": "aware_minus_activity",
+        "difference": -0.025836689397752573,
+        "lower95": -0.07464238484509311,
+        "upper95": 0.01300799005448202
+      },
+      {
+        "fold": 1,
+        "strength": 0.01,
+        "metric": "top5_restoration",
+        "contrast": "anchor_effect_aware",
+        "difference": -0.010095026356335366,
+        "lower95": -0.036095748348971494,
+        "upper95": 0.012767323616518146
+      },
+      {
+        "fold": 1,
+        "strength": 0.01,
+        "metric": "top5_utility",
+        "contrast": "aware_minus_activity",
+        "difference": -0.046869762971376384,
+        "lower95": -0.11736929265821042,
+        "upper95": 0.019719565252307798
+      },
+      {
+        "fold": 1,
+        "strength": 0.01,
+        "metric": "top5_utility",
+        "contrast": "anchor_effect_aware",
+        "difference": -0.05786246812591952,
+        "lower95": -0.16384313894435767,
+        "upper95": 0.023091711169108724
+      }
+    ],
+    "aware_minus_activity_counterexamples": [
+      {
+        "fold": 0,
+        "strength": 0.1,
+        "metric": "top5_restoration",
+        "contrast": "aware_minus_activity",
+        "difference": 0.08744278076619343,
+        "lower95": 0.0057010933726088,
+        "upper95": 0.22385580092526564
+      },
+      {
+        "fold": 0,
+        "strength": 0.1,
+        "metric": "top5_utility",
+        "contrast": "aware_minus_activity",
+        "difference": 0.10796795015533762,
+        "lower95": 0.011298023532662115,
+        "upper95": 0.21896135881543152
+      }
+    ]
+  },
+  "reviewed_files_sha256": {
+    "report/interim.tex": "5e78ba9936aaac45b3a3e76e580b3f8e51ff5523abdaf77cbfaccef2ab21747f",
+    "report/interim.pdf": "3bf4c5ae577c84bd163f9ebab680ee09a68b14be3f76c5d18835d6aba1535276",
+    "report/refs.bib": "b522ce33cc0589872d196cdb70e7a875e0cd62be1b0674fabc4cc1d2542141b3"
+  },
+  "checks": {
+    "passed": 64,
+    "failures": 0,
+    "names": [
+      "all prediction rows independently re-read",
+      "complete source counts",
+      "EDA full interaction SE",
+      "EDA pointwise exceedance",
+      "PCA variance",
+      "PCA GC correlation",
+      "PCA fold effect",
+      "activity restoration",
+      "activity disturbance",
+      "activity utility",
+      "activity pearson",
+      "activity spearman",
+      "activity gamma mean",
+      "activity gamma interval",
+      "aware restoration",
+      "aware disturbance",
+      "aware utility",
+      "aware pearson",
+      "aware spearman",
+      "aware gamma mean",
+      "aware gamma interval",
+      "all-four-state neutral utility",
+      "conditional neutral utility",
+      "Pearson attenuation with sample variance",
+      "measured oracle utility",
+      "neutral Monte Carlo agrees",
+      "no Spearman ceiling field",
+      "gamma sweep unchanged",
+      "observed policies unchanged",
+      "Table 1 restoration",
+      "Table 1 disturbance",
+      "Table 1 utility",
+      "prediction hash seed-4762-fold-0/activity-predictions.tsv.gz",
+      "prediction hash seed-4762-fold-0/aware-predictions.tsv.gz",
+      "prediction hash seed-4762-fold-1/activity-predictions.tsv.gz",
+      "prediction hash seed-4762-fold-1/aware-predictions.tsv.gz",
+      "prediction hash seed-4762-fold-2/activity-predictions.tsv.gz",
+      "prediction hash seed-4762-fold-2/aware-predictions.tsv.gz",
+      "prediction hash seed-4762-fold-3/activity-predictions.tsv.gz",
+      "prediction hash seed-4762-fold-3/aware-predictions.tsv.gz",
+      "prediction hash seed-4762-fold-4/activity-predictions.tsv.gz",
+      "prediction hash seed-4762-fold-4/aware-predictions.tsv.gz",
+      "prediction hash seed-4763-fold-0/activity-predictions.tsv.gz",
+      "prediction hash seed-4763-fold-0/aware-predictions.tsv.gz",
+      "prediction hash seed-4763-fold-1/activity-predictions.tsv.gz",
+      "prediction hash seed-4763-fold-1/aware-predictions.tsv.gz",
+      "prediction hash seed-4763-fold-2/activity-predictions.tsv.gz",
+      "prediction hash seed-4763-fold-2/aware-predictions.tsv.gz",
+      "prediction hash seed-4763-fold-3/activity-predictions.tsv.gz",
+      "prediction hash seed-4763-fold-3/aware-predictions.tsv.gz",
+      "prediction hash seed-4763-fold-4/activity-predictions.tsv.gz",
+      "prediction hash seed-4763-fold-4/aware-predictions.tsv.gz",
+      "prediction hash seed-4764-fold-0/activity-predictions.tsv.gz",
+      "prediction hash seed-4764-fold-0/aware-predictions.tsv.gz",
+      "prediction hash seed-4764-fold-1/activity-predictions.tsv.gz",
+      "prediction hash seed-4764-fold-1/aware-predictions.tsv.gz",
+      "prediction hash seed-4764-fold-2/activity-predictions.tsv.gz",
+      "prediction hash seed-4764-fold-2/aware-predictions.tsv.gz",
+      "prediction hash seed-4764-fold-3/activity-predictions.tsv.gz",
+      "prediction hash seed-4764-fold-3/aware-predictions.tsv.gz",
+      "prediction hash seed-4764-fold-4/activity-predictions.tsv.gz",
+      "prediction hash seed-4764-fold-4/aware-predictions.tsv.gz",
+      "analysis code hash",
+      "protocol hash"
+    ]
+  }
+}

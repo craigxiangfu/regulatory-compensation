@@ -1,0 +1,176 @@
+{
+  "source_run": "/Users/xiangf/Library/Caches/coms-w4762-rescue/k562-corrected-comparison-01/evaluated",
+  "auditor_source_sha256": "6790d791e285f6891dc139d2787eec30d03364ef8f8b6d287e066520c524736c",
+  "source_checks": {
+    "raw_construct_ids_checked": 136280,
+    "raw_max_absolute_difference": 8.998878031629687e-18,
+    "complete_k562_quartets": 68026,
+    "dense_elements": 114,
+    "oriented_elements": 101,
+    "out_of_fold_candidates": 60267
+  },
+  "policies": {
+    "activity": {
+      "recorded_top5": {
+        "restoration_per_five_slots": 0.044198790314245284,
+        "disturbance_per_five_slots": 0.5140470795271955,
+        "utility_per_five_slots": -0.4206091403116502,
+        "slot_coverage": 1.0,
+        "any_nomination": 1.0,
+        "nominated_disturbance_above_025_per_slot": 0.542857142857143,
+        "nominated_disturbance_above_050_per_slot": 0.3248677248677249,
+        "loci": 63,
+        "disturbance_above_025_among_nominations": 0.542857142857143,
+        "disturbance_above_050_among_nominations": 0.3248677248677249,
+        "utility_locus_ci95": [
+          -0.5498855824462258,
+          -0.29946784078006083
+        ]
+      },
+      "generic_increase_low_activity": {
+        "restoration_per_five_slots": 0.24310515207237557,
+        "disturbance_per_five_slots": 0.7122693326738588,
+        "utility_per_five_slots": -0.2926841698470626,
+        "slot_coverage": 1.0,
+        "any_nomination": 1.0,
+        "nominated_disturbance_above_025_per_slot": 0.6984126984126985,
+        "nominated_disturbance_above_050_per_slot": 0.5544973544973546,
+        "loci": 63,
+        "disturbance_above_025_among_nominations": 0.6984126984126985,
+        "disturbance_above_050_among_nominations": 0.5544973544973546,
+        "utility_locus_ci95": [
+          -0.41874748003940665,
+          -0.1622484045959564
+        ]
+      },
+      "abstain_predicted_disturbance_le_0.25": {
+        "restoration_per_five_slots": 0.04918112658589516,
+        "disturbance_per_five_slots": 0.4069661246158128,
+        "utility_per_five_slots": -0.32638604149509676,
+        "slot_coverage": 0.7936507936507936,
+        "any_nomination": 0.7936507936507936,
+        "nominated_disturbance_above_025_per_slot": 0.43386243386243384,
+        "nominated_disturbance_above_050_per_slot": 0.2455026455026455,
+        "loci": 63,
+        "disturbance_above_025_among_nominations": 0.5466666666666666,
+        "disturbance_above_050_among_nominations": 0.30933333333333335,
+        "utility_locus_ci95": [
+          -0.4453418834753659,
+          -0.21739247701762024
+        ]
+      },
+      "abstain_predicted_disturbance_le_0.5": {
+        "restoration_per_five_slots": 0.05599333394735867,
+        "disturbance_per_five_slots": 0.4213755925379065,
+        "utility_per_five_slots": -0.3181227487110282,
+        "slot_coverage": 0.7936507936507936,
+        "any_nomination": 0.7936507936507936,
+        "nominated_disturbance_above_025_per_slot": 0.43915343915343924,
+        "nominated_disturbance_above_050_per_slot": 0.26243386243386246,
+        "loci": 63,
+        "disturbance_above_025_among_nominations": 0.5533333333333335,
+        "disturbance_above_050_among_nominations": 0.3306666666666667,
+        "utility_locus_ci95": [
+          -0.43981699151982373,
+          -0.20495289188081306
+        ]
+      }
+    },
+    "aware": {
+      "recorded_top5": {
+        "restoration_per_five_slots": 0.03709554067673343,
+        "disturbance_per_five_slots": 0.5060171952461573,
+        "utility_per_five_slots": -0.41199707258957396,
+        "slot_coverage": 1.0,
+        "any_nomination": 1.0,
+        "nominated_disturbance_above_025_per_slot": 0.5566137566137566,
+        "nominated_disturbance_above_050_per_slot": 0.3291005291005291,
+        "loci": 63,
+        "disturbance_above_025_among_nominations": 0.5566137566137566,
+        "disturbance_above_050_among_nominations": 0.3291005291005291,
+        "utility_locus_ci95": [
+          -0.5267527782097287,
+          -0.3011290222235396
+        ]
+      },
+      "generic_increase_low_activity": {
+        "restoration_per_five_slots": 0.24580070599734005,
+        "disturbance_per_five_slots": 0.7124651894468077,
+        "utility_per_five_slots": -0.28847896631485587,
+        "slot_coverage": 1.0,
+        "any_nomination": 1.0,
+        "nominated_disturbance_above_025_per_slot": 0.6941798941798942,
+        "nominated_disturbance_above_050_per_slot": 0.5513227513227513,
+        "loci": 63,
+        "disturbance_above_025_among_nominations": 0.6941798941798942,
+        "disturbance_above_050_among_nominations": 0.5513227513227513,
+        "utility_locus_ci95": [
+          -0.4142256521342537,
+          -0.15906011500749817
+        ]
+      },
+      "abstain_predicted_disturbance_le_0.25": {
+        "restoration_per_five_slots": 0.03672702156519549,
+        "disturbance_per_five_slots": 0.3976817021972582,
+        "utility_per_five_slots": -0.31897120272324636,
+        "slot_coverage": 0.7915343915343915,
+        "any_nomination": 0.798941798941799,
+        "nominated_disturbance_above_025_per_slot": 0.4507936507936508,
+        "nominated_disturbance_above_050_per_slot": 0.2571428571428572,
+        "loci": 63,
+        "disturbance_above_025_among_nominations": 0.5695187165775402,
+        "disturbance_above_050_among_nominations": 0.32486631016042783,
+        "utility_locus_ci95": [
+          -0.4213190564269309,
+          -0.22384154811559082
+        ]
+      },
+      "abstain_predicted_disturbance_le_0.5": {
+        "restoration_per_five_slots": 0.043794144169491296,
+        "disturbance_per_five_slots": 0.409999179693164,
+        "utility_per_five_slots": -0.30864044393327306,
+        "slot_coverage": 0.7915343915343915,
+        "any_nomination": 0.798941798941799,
+        "nominated_disturbance_above_025_per_slot": 0.4560846560846561,
+        "nominated_disturbance_above_050_per_slot": 0.2698412698412698,
+        "loci": 63,
+        "disturbance_above_025_among_nominations": 0.5762032085561497,
+        "disturbance_above_050_among_nominations": 0.3409090909090909,
+        "utility_locus_ci95": [
+          -0.414031042487702,
+          -0.2091889160772397
+        ]
+      }
+    }
+  },
+  "reliable_reversal_subset": {
+    "loci": 12,
+    "edits": 19,
+    "per_locus_counts": {
+      "14:103560996:A:T:wC": 1,
+      "2:219272294:G:T:wC": 1,
+      "14:65175364:A:C:wC": 1,
+      "6:167506274:A:G:wC": 1,
+      "20:45944659:G:C:wC": 5,
+      "2:241510903:G:A:wC": 2,
+      "6:109625879:G:A:wC": 1,
+      "22:50742721:T:A:wC": 1,
+      "5:76035067:G:A:wC": 3,
+      "14:65796846:G:C:wC": 1,
+      "16:193224:G:A:wC": 1,
+      "20:61464184:C:T:wC": 1
+    },
+    "element_macro_seed_averaged": {
+      "activity": {
+        "both_effect_signs_correct": 0.26388888888888884,
+        "interaction_mae": 2.3866286957031715
+      },
+      "aware": {
+        "both_effect_signs_correct": 0.24166666666666667,
+        "interaction_mae": 2.366763615982357
+      }
+    },
+    "coverage": "95% simultaneous marginal-normal activity intervals within each locus; no all-loci familywise guarantee"
+  },
+  "interpretation": "Exploratory descriptive policies, not extra tuned arms or independent replications. Abstained slots receive no-edit outcomes of zero and remain in the denominator; coverage and observed preservation violations are reported. All thresholds are fixed, not chosen by this report. No interval for the difference between policies is claimed."
+}

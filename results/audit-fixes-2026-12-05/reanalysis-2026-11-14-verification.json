@@ -1,0 +1,194 @@
+{
+  "data": {
+    "complete_quartets": 68026,
+    "dense_elements": 114,
+    "oriented_elements": 101,
+    "oriented_quartets": 60267,
+    "distinct_constructs": 120736,
+    "eligible_elements": 63
+  },
+  "interaction_uncertainty": {
+    "observed_sd": 0.46284697756602194,
+    "edited_only_median_se": 0.1564780341972172,
+    "all_four_median_se": 0.22259420340947147,
+    "edited_only_fraction_past_1_96": 0.2751588763336486,
+    "all_four_fraction_past_1_96": 0.1529195081885609
+  },
+  "pca": {
+    "pc1_explained_variance": 0.10185200935872625,
+    "absolute_gc_correlation": 0.9842231867725425,
+    "fold_eta_squared": 0.007600819866096176
+  },
+  "conditional_noise_and_ceiling": {
+    "recorded_conditional_neutral_utility": -0.08028510911923525,
+    "independent_four_state_expected_neutral_utility": -0.10921623148319677,
+    "recorded_attenuation_number": 0.5047509227973158,
+    "within_locus_pearson_attenuation_without_shared_parent_noise": 0.7546100438664691
+  },
+  "measured_oracle_utility": 0.7490377164794223,
+  "prediction_rows_independently_read": 361602,
+  "gamma025_vs_gamma1": {
+    "activity": {
+      "delta": 0.12404642973795552,
+      "ci95": [
+        0.033602267826961275,
+        0.23117638970536414
+      ]
+    },
+    "aware": {
+      "delta": 0.07074216834574443,
+      "ci95": [
+        -0.016894116123883567,
+        0.172597956365922
+      ]
+    }
+  },
+  "recomputed_main": {
+    "restoration": {
+      "activity": 0.044198790314245284,
+      "aware": 0.037095540676733436,
+      "delta": -0.007103249637511844,
+      "ci95": [
+        -0.05048975407642698,
+        0.02965101863464759
+      ],
+      "units": 63
+    },
+    "disturbance": {
+      "activity": 0.5140470795271955,
+      "aware": 0.5060171952461572,
+      "delta": -0.008029884281038216,
+      "ci95": [
+        -0.042303426527476214,
+        0.024720464274705513
+      ],
+      "units": 63
+    },
+    "gap_closure": {
+      "activity": 0.0934379392155454,
+      "aware": 0.0940201226565834,
+      "delta": 0.0005821834410379884,
+      "ci95": [
+        -0.03056312134622834,
+        0.030367406104865092
+      ],
+      "units": 63
+    },
+    "utility": {
+      "activity": -0.42060914031165014,
+      "aware": -0.41199707258957396,
+      "delta": 0.0086120677220762,
+      "ci95": [
+        -0.040923057582290805,
+        0.05707902430812485
+      ],
+      "units": 63
+    },
+    "interaction_mae": {
+      "activity": 0.2971937679398376,
+      "aware": 0.2969936141673829,
+      "delta": -0.00020015377245463265,
+      "ci95": [
+        -0.0014236722867146873,
+        0.0010655986506937119
+      ],
+      "units": 101
+    },
+    "spearman": {
+      "activity": 0.0540484251449071,
+      "aware": 0.05695955482594126,
+      "delta": 0.002911129681034169,
+      "ci95": [
+        -0.004109416401325418,
+        0.010412765469026182
+      ],
+      "units": 101
+    },
+    "pearson": {
+      "activity": 0.14235192324552465,
+      "aware": 0.14699050295321048,
+      "delta": 0.004638579707685814,
+      "ci95": [
+        -0.0025320371207500445,
+        0.01188567070011377
+      ],
+      "units": 101
+    }
+  },
+  "reviewed_files_sha256": {
+    "report/interim.tex": "682b977c024dcc68daa42e4d0492be0b8359eda55a93c77e5ef332e75ffcfa58",
+    "report/COMS_W4762_Interim_Report_Xiang_Fu.pdf": "8e54aa9e713a4262377cafba5b6b8d3c65aef84509da843090e012fb0473c919",
+    "report/refs.bib": "b522ce33cc0589872d196cdb70e7a875e0cd62be1b0674fabc4cc1d2542141b3"
+  },
+  "report_audit_numbers_stdout": "108/108 checks passed",
+  "checks": {
+    "passed": 64,
+    "failures": 0,
+    "names": [
+      "all prediction rows independently re-read",
+      "complete source counts",
+      "EDA full interaction SE",
+      "EDA pointwise exceedance",
+      "PCA variance",
+      "PCA GC correlation",
+      "PCA fold effect",
+      "activity restoration",
+      "activity disturbance",
+      "activity utility",
+      "activity pearson",
+      "activity spearman",
+      "activity gamma mean",
+      "activity gamma interval",
+      "aware restoration",
+      "aware disturbance",
+      "aware utility",
+      "aware pearson",
+      "aware spearman",
+      "aware gamma mean",
+      "aware gamma interval",
+      "all-four-state neutral utility",
+      "conditional neutral utility",
+      "Pearson attenuation with sample variance",
+      "measured oracle utility",
+      "neutral Monte Carlo agrees",
+      "no Spearman ceiling field",
+      "gamma sweep unchanged",
+      "observed policies unchanged",
+      "Table 1 restoration",
+      "Table 1 disturbance",
+      "Table 1 utility",
+      "prediction hash seed-4762-fold-0/activity-predictions.tsv.gz",
+      "prediction hash seed-4762-fold-0/aware-predictions.tsv.gz",
+      "prediction hash seed-4762-fold-1/activity-predictions.tsv.gz",
+      "prediction hash seed-4762-fold-1/aware-predictions.tsv.gz",
+      "prediction hash seed-4762-fold-2/activity-predictions.tsv.gz",
+      "prediction hash seed-4762-fold-2/aware-predictions.tsv.gz",
+      "prediction hash seed-4762-fold-3/activity-predictions.tsv.gz",
+      "prediction hash seed-4762-fold-3/aware-predictions.tsv.gz",
+      "prediction hash seed-4762-fold-4/activity-predictions.tsv.gz",
+      "prediction hash seed-4762-fold-4/aware-predictions.tsv.gz",
+      "prediction hash seed-4763-fold-0/activity-predictions.tsv.gz",
+      "prediction hash seed-4763-fold-0/aware-predictions.tsv.gz",
+      "prediction hash seed-4763-fold-1/activity-predictions.tsv.gz",
+      "prediction hash seed-4763-fold-1/aware-predictions.tsv.gz",
+      "prediction hash seed-4763-fold-2/activity-predictions.tsv.gz",
+      "prediction hash seed-4763-fold-2/aware-predictions.tsv.gz",
+      "prediction hash seed-4763-fold-3/activity-predictions.tsv.gz",
+      "prediction hash seed-4763-fold-3/aware-predictions.tsv.gz",
+      "prediction hash seed-4763-fold-4/activity-predictions.tsv.gz",
+      "prediction hash seed-4763-fold-4/aware-predictions.tsv.gz",
+      "prediction hash seed-4764-fold-0/activity-predictions.tsv.gz",
+      "prediction hash seed-4764-fold-0/aware-predictions.tsv.gz",
+      "prediction hash seed-4764-fold-1/activity-predictions.tsv.gz",
+      "prediction hash seed-4764-fold-1/aware-predictions.tsv.gz",
+      "prediction hash seed-4764-fold-2/activity-predictions.tsv.gz",
+      "prediction hash seed-4764-fold-2/aware-predictions.tsv.gz",
+      "prediction hash seed-4764-fold-3/activity-predictions.tsv.gz",
+      "prediction hash seed-4764-fold-3/aware-predictions.tsv.gz",
+      "prediction hash seed-4764-fold-4/activity-predictions.tsv.gz",
+      "prediction hash seed-4764-fold-4/aware-predictions.tsv.gz",
+      "analysis code hash",
+      "protocol hash"
+    ]
+  }
+}

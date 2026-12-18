@@ -1,0 +1,290 @@
+{
+  "locked_utc": "2026-12-05T12:54:38.718483+00:00",
+  "selection_policy": "activity",
+  "arms": [
+    "activity",
+    "aware",
+    "aware_resolved15"
+  ],
+  "seeds": [
+    4762,
+    4763,
+    4764
+  ],
+  "gamma_grid": [
+    0.0,
+    0.125,
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "equivalence_margin": 0.1,
+  "fold_selected_gamma": {
+    "activity": {
+      "0": 0.5,
+      "1": 1.0,
+      "2": 1.0,
+      "3": 0.25,
+      "4": 1.0
+    },
+    "aware": {
+      "0": 0.5,
+      "1": 1.0,
+      "2": 1.0,
+      "3": 0.25,
+      "4": 0.5
+    },
+    "aware_resolved15": {
+      "0": 0.5,
+      "1": 1.0,
+      "2": 0.5,
+      "3": 0.25,
+      "4": 0.5
+    }
+  },
+  "global_locked_gamma_for_reserved": {
+    "activity": 0.5,
+    "aware": 0.5,
+    "aware_resolved15": 0.5
+  },
+  "fold_validation_grid_utility": {
+    "activity": {
+      "0": {
+        "0.0": 0.04813146103340384,
+        "0.125": 0.05788788622277947,
+        "0.25": 0.03014133522224883,
+        "0.5": 0.06608144357331046,
+        "1.0": 0.01961280188619119,
+        "2.0": -0.12886908254878898,
+        "4.0": -0.15441682202007165,
+        "8.0": -0.2013372846946398
+      },
+      "1": {
+        "0.0": -0.2058730444882185,
+        "0.125": -0.1852709849463662,
+        "0.25": -0.2180215065287685,
+        "0.5": -0.15553394051671524,
+        "1.0": -0.12231915983593276,
+        "2.0": -0.20889168998855248,
+        "4.0": -0.19664417935262488,
+        "8.0": -0.22431577279427903
+      },
+      "2": {
+        "0.0": 0.3403145910133946,
+        "0.125": 0.510296562379726,
+        "0.25": 0.5645513183204078,
+        "0.5": 0.603469004435928,
+        "1.0": 0.6103567396500522,
+        "2.0": 0.5068693332677088,
+        "4.0": 0.3670483445362311,
+        "8.0": 0.26309820423413394
+      },
+      "3": {
+        "0.0": 0.3522019654108356,
+        "0.125": 0.4520285687376117,
+        "0.25": 0.503290891047709,
+        "0.5": 0.49303365548690126,
+        "1.0": 0.33435153706229387,
+        "2.0": 0.2513800068619023,
+        "4.0": 0.18760025294618382,
+        "8.0": 0.16838033827723592
+      },
+      "4": {
+        "0.0": -0.08789091398406823,
+        "0.125": -0.06504493701157744,
+        "0.25": 0.03504989769573315,
+        "0.5": 0.0570540202162378,
+        "1.0": 0.07420023942179094,
+        "2.0": -0.046136763520891175,
+        "4.0": -0.069141613694353,
+        "8.0": -0.09596919798539841
+      }
+    },
+    "aware": {
+      "0": {
+        "0.0": 0.05406688128312827,
+        "0.125": 0.04285458467039167,
+        "0.25": 0.0015387340416725588,
+        "0.5": 0.07208210533756587,
+        "1.0": 0.00965293578476283,
+        "2.0": -0.05705964722161648,
+        "4.0": -0.19142482539397962,
+        "8.0": -0.16462570114519925
+      },
+      "1": {
+        "0.0": -0.16609631117229529,
+        "0.125": -0.1725214305156085,
+        "0.25": -0.16108248578793533,
+        "0.5": -0.14560617492797287,
+        "1.0": -0.12614381980184533,
+        "2.0": -0.22295195800075987,
+        "4.0": -0.2162698771856384,
+        "8.0": -0.22752594662607895
+      },
+      "2": {
+        "0.0": 0.39510440596454705,
+        "0.125": 0.5638161929713117,
+        "0.25": 0.5901754615049735,
+        "0.5": 0.6289543142062537,
+        "1.0": 0.644040209966393,
+        "2.0": 0.4894283755560821,
+        "4.0": 0.3809723832246958,
+        "8.0": 0.2899696398531736
+      },
+      "3": {
+        "0.0": 0.3329279640080921,
+        "0.125": 0.4596993209196472,
+        "0.25": 0.5160139305381419,
+        "0.5": 0.4717765503640745,
+        "1.0": 0.3508393558612929,
+        "2.0": 0.2502313762440036,
+        "4.0": 0.2665737828732501,
+        "8.0": 0.20640098430819398
+      },
+      "4": {
+        "0.0": -0.10901576790988804,
+        "0.125": -0.0708352520213173,
+        "0.25": -0.02644907084467535,
+        "0.5": 0.0253390073090792,
+        "1.0": 0.0033521416921809873,
+        "2.0": -0.09421186474344213,
+        "4.0": -0.08581911300136845,
+        "8.0": -0.10656198734787531
+      }
+    },
+    "aware_resolved15": {
+      "0": {
+        "0.0": 0.016515643446915067,
+        "0.125": -0.04728065039707502,
+        "0.25": -0.014148647018443872,
+        "0.5": 0.03942184448166262,
+        "1.0": 0.026208794245531346,
+        "2.0": -0.12234483997403738,
+        "4.0": -0.24299187962234844,
+        "8.0": -0.17630633264332507
+      },
+      "1": {
+        "0.0": -0.1407346183019264,
+        "0.125": -0.12963329038028779,
+        "0.25": -0.12692346612554262,
+        "0.5": -0.12315635575252061,
+        "1.0": -0.06530851820173256,
+        "2.0": -0.1654800070099387,
+        "4.0": -0.21126188900028597,
+        "8.0": -0.21261825595619085
+      },
+      "2": {
+        "0.0": 0.3964737256591998,
+        "0.125": 0.5499157590354573,
+        "0.25": 0.5833140312442537,
+        "0.5": 0.6147359663172904,
+        "1.0": 0.5864232496586983,
+        "2.0": 0.4829587544692234,
+        "4.0": 0.41298664726680395,
+        "8.0": 0.3336451634157006
+      },
+      "3": {
+        "0.0": 0.28496017024651843,
+        "0.125": 0.40177122592040976,
+        "0.25": 0.5016556435544409,
+        "0.5": 0.4913382090835084,
+        "1.0": 0.3572801821651107,
+        "2.0": 0.17442796245508285,
+        "4.0": 0.19474843700097674,
+        "8.0": 0.15738365405836477
+      },
+      "4": {
+        "0.0": -0.10602541997876574,
+        "0.125": -0.08036342696229827,
+        "0.25": 0.006931383423076337,
+        "0.5": 0.034870101584860785,
+        "1.0": 0.01716117043670003,
+        "2.0": -0.05532490411782878,
+        "4.0": -0.0881998739709427,
+        "8.0": -0.09362899667950814
+      }
+    }
+  },
+  "global_validation_grid_utility": {
+    "activity": {
+      "0.0": 0.10037327738493289,
+      "0.125": 0.1571958521244466,
+      "0.25": 0.18502359128664492,
+      "0.5": 0.20420543092899845,
+      "1.0": 0.1585889354560969,
+      "2.0": 0.05393231282194984,
+      "4.0": 0.02407854935309786,
+      "8.0": -0.005837602761756644
+    },
+    "aware": {
+      "0.0": 0.1045879900484776,
+      "0.125": 0.16514680645250449,
+      "0.25": 0.18264523581520659,
+      "0.5": 0.19282758123094315,
+      "1.0": 0.14442868390814473,
+      "2.0": 0.04162675045147494,
+      "4.0": 0.011122869398645508,
+      "8.0": -0.0020435782608243746
+    },
+    "aware_resolved15": {
+      "0.0": 0.1043740216188627,
+      "0.125": 0.1454423070237286,
+      "0.25": 0.18897688308298027,
+      "0.5": 0.20140984281321567,
+      "1.0": 0.1525827960869934,
+      "2.0": 0.03733471459691013,
+      "4.0": -0.000444158772385278,
+      "8.0": -0.0021509150059474736
+    }
+  },
+  "validation_predictions_sha256": {
+    "seed-4762-fold-0/activity-activity-val-predictions.tsv.gz": "645f2725bf57a300d1af5b4846ff6bd3a6beea21bbb3a7c133c791233f4186d5",
+    "seed-4763-fold-0/activity-activity-val-predictions.tsv.gz": "c8f42c55944acbd97b838c092b142305ebbcea277013bb688d9c8a8b15016908",
+    "seed-4764-fold-0/activity-activity-val-predictions.tsv.gz": "eec4190418ebb5a90af02060f82f78d3f25e2e52ece18af0935ee43db45bce40",
+    "seed-4762-fold-0/aware-activity-val-predictions.tsv.gz": "78e4cb6c7d0f6c93c734149288897f3bb13397b35912494f8e39d05c8c69d044",
+    "seed-4763-fold-0/aware-activity-val-predictions.tsv.gz": "cc569904c8990736602c8f931b00ca8d4cc662d5cfa7e29715c1a9f10d79d680",
+    "seed-4764-fold-0/aware-activity-val-predictions.tsv.gz": "c5ed0a151affd08dee75013610bf645a571c3bbe9939427d54ecc8dd5cfe79f8",
+    "seed-4762-fold-0/aware_resolved15-activity-val-predictions.tsv.gz": "e045627f00ea65e90d716e5e163f55fe6def5fa67c85dfaec315d5cb2e8fa0c5",
+    "seed-4763-fold-0/aware_resolved15-activity-val-predictions.tsv.gz": "527cecf66a73cb79e319f0151f947c54b35db47c82a18b9f27a56c56506cdb4d",
+    "seed-4764-fold-0/aware_resolved15-activity-val-predictions.tsv.gz": "24a473a42624c89c44bd006dc6b5f425d156732c54eba55427f27fbc7f3166d6",
+    "seed-4762-fold-1/activity-activity-val-predictions.tsv.gz": "0484702cac2f3ce9218466412679891a7acc175be1ce78885c24e62496e3a98c",
+    "seed-4763-fold-1/activity-activity-val-predictions.tsv.gz": "a4925a730f655fdc5d8f6f7778410bc51674ba18e913a3194bad190ab71af653",
+    "seed-4764-fold-1/activity-activity-val-predictions.tsv.gz": "e5c25256e4dfe80ef6f21a10203209cff84b0ea97d9d9f4b88b275a629b2d1da",
+    "seed-4762-fold-1/aware-activity-val-predictions.tsv.gz": "a2377e2fb399947ab35df62a8b818b5cba3cc36263dbb805264797e301ef99c4",
+    "seed-4763-fold-1/aware-activity-val-predictions.tsv.gz": "852b82c3af9cd04618dc683098f75d0f0914cd956d9905e4b408ec79482c9d53",
+    "seed-4764-fold-1/aware-activity-val-predictions.tsv.gz": "aafe371e3e9ed55312c41dc29d22ab0bbd50db7e247449f632fb32832398eca5",
+    "seed-4762-fold-1/aware_resolved15-activity-val-predictions.tsv.gz": "733fb73695a331764eb0051cba8f90d39bcbe1cbf1b6ddffd5fd6918fc2483c0",
+    "seed-4763-fold-1/aware_resolved15-activity-val-predictions.tsv.gz": "1a8222846851906f660a3031cf0fadee13426346c25789412311e95bd12372a4",
+    "seed-4764-fold-1/aware_resolved15-activity-val-predictions.tsv.gz": "97daccfc9242ef79cbad8358b5b70c1d5498b666e6046da313b09a152cdfe1f3",
+    "seed-4762-fold-2/activity-activity-val-predictions.tsv.gz": "ef1ddb8e18a00f167f8a932a2823fc6a11d06dcd9f8c81c20baa2c25429bf6b0",
+    "seed-4763-fold-2/activity-activity-val-predictions.tsv.gz": "d0277046edc3e47dd22b081173ba3f4e197410ab9a8c3f7a693190e7f38a7b6c",
+    "seed-4764-fold-2/activity-activity-val-predictions.tsv.gz": "ff94dfb7af12eaaceab76234b958a829a194715276864bb9537754c4d31198e2",
+    "seed-4762-fold-2/aware-activity-val-predictions.tsv.gz": "906efa3dbee8ae270a3264b1a773ccf15e7a08fae4bdab266ae2ed6bd5a6b334",
+    "seed-4763-fold-2/aware-activity-val-predictions.tsv.gz": "4748c44e763420f12f518318022310bc7f263c0434062866727623c49c085ed7",
+    "seed-4764-fold-2/aware-activity-val-predictions.tsv.gz": "d7d1bc043fdae075a5dc50b58bcc607d1ad68ba187b69dfab5ebe1fad55c7763",
+    "seed-4762-fold-2/aware_resolved15-activity-val-predictions.tsv.gz": "4824c94db9f37681c2eafc306ae6917b8764a479849cae3caf5f0d664070e3e9",
+    "seed-4763-fold-2/aware_resolved15-activity-val-predictions.tsv.gz": "1a3014bd5fe6f35f6e65485bb88da4ed3a92aa0572463bb090c7db2449539c8d",
+    "seed-4764-fold-2/aware_resolved15-activity-val-predictions.tsv.gz": "3e2aab0f2a683c0f00b73bb1a4b83f24a72b1a5b665c39dfa956ef67a5f3b2ab",
+    "seed-4762-fold-3/activity-activity-val-predictions.tsv.gz": "7bf818b43af42fc464fec952717075aa5d242bf872d9c93959327f86bc573b91",
+    "seed-4763-fold-3/activity-activity-val-predictions.tsv.gz": "df1af68c7d47977757dc2f1301d7f76a91c8ee7d57e2cdc2219a04888d3c47a7",
+    "seed-4764-fold-3/activity-activity-val-predictions.tsv.gz": "8e4bbcac1757f33a9451b914f1fbdd8f1fd9c4bfc33a38b2381d13729081c00c",
+    "seed-4762-fold-3/aware-activity-val-predictions.tsv.gz": "acae8a89cc31f17bfb76b65218c2ff2ed0795402ec9e5ed679d94da1e9847587",
+    "seed-4763-fold-3/aware-activity-val-predictions.tsv.gz": "37baabf4dd2dd08d17edae514e23e8698b53747ebe681597790795b1c80dbeac",
+    "seed-4764-fold-3/aware-activity-val-predictions.tsv.gz": "386debc473978f3ff1ea6999bbde65a09d6b77dd4c3a426abf66ab2e61f16065",
+    "seed-4762-fold-3/aware_resolved15-activity-val-predictions.tsv.gz": "4d72eeedf7b9ad351eef4011075c204f2dd122c9632720482d722c621ee2a04a",
+    "seed-4763-fold-3/aware_resolved15-activity-val-predictions.tsv.gz": "813cac707aed9633993a7e84784c9bd8f6ca3734c9d79b4c36d3a9b4b47e1332",
+    "seed-4764-fold-3/aware_resolved15-activity-val-predictions.tsv.gz": "934408a8e58a957b1bedf0429fb63721167a6bfd030cecf455f528d0c271058e",
+    "seed-4762-fold-4/activity-activity-val-predictions.tsv.gz": "448f3a882380adfddc2a2936c93b3cdbeab71bada8db52473846ce5f42e918fd",
+    "seed-4763-fold-4/activity-activity-val-predictions.tsv.gz": "d910110f54c9182a5e36a9363cba43f87343ad8b32122f8cc9818e0e2dc086ef",
+    "seed-4764-fold-4/activity-activity-val-predictions.tsv.gz": "e76e963c1d4a003566c87de1b975ba4cecce69a073836aeab0288baea2637cc7",
+    "seed-4762-fold-4/aware-activity-val-predictions.tsv.gz": "be741547223ba7b6bb3f73be25e407ff1105d192566ea1479660e599ae579d03",
+    "seed-4763-fold-4/aware-activity-val-predictions.tsv.gz": "a4471d938ca956872b3d102758cb02eff9926d7ebf6f7fe0557c6ba7283486dc",
+    "seed-4764-fold-4/aware-activity-val-predictions.tsv.gz": "d2564b0540eb71a8051317595bbc62570bc37367207065df456b4e644bd29c52",
+    "seed-4762-fold-4/aware_resolved15-activity-val-predictions.tsv.gz": "dcfc17c1c27177571205f14f606658990edcaf048f1b14ea5c671ad509dc1061",
+    "seed-4763-fold-4/aware_resolved15-activity-val-predictions.tsv.gz": "4d2902fde5db373c8293f7465f3f915c85e4286bec00262ebe80300e85e2e026",
+    "seed-4764-fold-4/aware_resolved15-activity-val-predictions.tsv.gz": "92dccc0e76ce4e7d912b32513339dd1bb4e4680550e7d7600cad4f8d40c932e5"
+  }
+}

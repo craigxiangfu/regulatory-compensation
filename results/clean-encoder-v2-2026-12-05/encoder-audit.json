@@ -1,0 +1,335 @@
+{
+  "created_utc": "2026-12-05T09:09:11.639801+00:00",
+  "v2_pretraining_validation": {
+    "K562": {
+      "mae": 0.3878207504749298,
+      "r2": 0.7339105606079102,
+      "spearman": 0.7799806061130006,
+      "predicted_sd": 0.8928518295288086,
+      "measured_sd": 1.1424932479858398,
+      "pearson": 0.8603288525308743
+    },
+    "HepG2": {
+      "mae": 0.3615189790725708,
+      "r2": 0.7347701191902161,
+      "spearman": 0.8004757082443702,
+      "predicted_sd": 0.7905190587043762,
+      "measured_sd": 1.019469141960144,
+      "pearson": 0.8619995787568496
+    },
+    "SKNSH": {
+      "mae": 0.39072534441947937,
+      "r2": 0.7325692176818848,
+      "spearman": 0.8050471979913127,
+      "predicted_sd": 0.8890374898910522,
+      "measured_sd": 1.1278622150421143,
+      "pearson": 0.8589765196380402
+    }
+  },
+  "clean_v2": {
+    "checkpoint": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-pretrain-v2-2026-12-05/k562-epoch-26.pt",
+    "parameter_norms": {
+      "encoder4_weight_norm": 4.007977485656738,
+      "lin1_weight_norm": 1.614476203918457,
+      "lin1_bn_running_var_mean": 3.6249002732802182e-06,
+      "branch1_weight_norm": 1.4118038415908813,
+      "branch2_weight_norm": 1.3916676044464111,
+      "output_weight_norm": 1.4169949293136597
+    },
+    "jensen_diagnostic": {
+      "eval_mean": 0.5033552646636963,
+      "train_dropout_mean": 0.50235915184021,
+      "mean_jensen_shift": -0.0009960148017853498,
+      "rms_jensen_shift": 0.06333227455615997,
+      "eval_1bp_delta_rms": 0.12126495689153671,
+      "train_expected_1bp_delta_rms": 0.11828197538852692,
+      "expected_contrast_rms_ratio": 0.9754011251108771
+    },
+    "zero_shot_k562_101_loci": {
+      "activity": {
+        "mae": 0.8826061845710962,
+        "r2": -3.3159290546237834,
+        "spearman": 0.6088238048846578,
+        "predicted_sd": 0.4320037506225676,
+        "measured_sd": 0.7227836726325574
+      },
+      "high_effect": {
+        "mae": 0.302422553005785,
+        "r2": 0.1679670822502363,
+        "spearman": 0.5095478429400221,
+        "predicted_sd": 0.32688193465813553,
+        "measured_sd": 0.5215819835072697
+      },
+      "low_effect": {
+        "mae": 0.29192937054846546,
+        "r2": 0.10186326267695663,
+        "spearman": 0.4664616328042017,
+        "predicted_sd": 0.29940813990070086,
+        "measured_sd": 0.4617001939528059
+      },
+      "interaction": {
+        "mae": 0.28747283851746286,
+        "r2": -0.2613884765322846,
+        "spearman": 0.15329689060808366,
+        "predicted_sd": 0.12051890637854686,
+        "measured_sd": 0.3662289652493921
+      },
+      "utility": {
+        "mae": 0.4539352298373043,
+        "r2": -0.1299646827253965,
+        "spearman": 0.3385601617207284,
+        "predicted_sd": 0.48877407898112096,
+        "measured_sd": 0.7066693350230113
+      },
+      "parent_gap": {
+        "mean_predicted": 0.4526182578341796,
+        "mean_measured": 0.9158738462051542,
+        "mae": 0.647876514066564,
+        "sign_agreement": 0.801980198019802,
+        "compression_ratio": 2.0235017707586427
+      },
+      "top5_eligible": {
+        "utility": {
+          "mean": -0.022346973419189453,
+          "locus_ci95": [
+            -0.1796115441329127,
+            0.14608575523727446
+          ],
+          "elements": 63,
+          "groups": 63
+        },
+        "restoration": {
+          "mean": 0.22454774974002725,
+          "locus_ci95": [
+            0.14522829098656537,
+            0.3035004777619468
+          ],
+          "elements": 63,
+          "groups": 63
+        },
+        "disturbance": {
+          "mean": 0.42135531703631085,
+          "locus_ci95": [
+            0.36397647419500917,
+            0.48082743691546576
+          ],
+          "elements": 63,
+          "groups": 63
+        },
+        "gap_closure": {
+          "mean": 0.3990083374970016,
+          "locus_ci95": [
+            0.2478380564696318,
+            0.56706410782663
+          ],
+          "elements": 63,
+          "groups": 63
+        }
+      }
+    }
+  },
+  "old_v1_epoch08": {
+    "checkpoint": "results/clean-transfer-2026-11-08/pretraining/epoch-08.pt",
+    "parameter_norms": {
+      "encoder4_weight_norm": 121.59408569335938,
+      "lin1_weight_norm": 203.7515411376953,
+      "lin1_bn_running_var_mean": 13.426888465881348,
+      "branch1_weight_norm": 20.21771240234375,
+      "branch2_weight_norm": 16.260717391967773,
+      "output_weight_norm": 0.16228289902210236
+    },
+    "jensen_diagnostic": {
+      "eval_mean": 0.5525356531143188,
+      "train_dropout_mean": 0.4086512327194214,
+      "mean_jensen_shift": -0.14388439059257507,
+      "rms_jensen_shift": 0.23259179294109344,
+      "eval_1bp_delta_rms": 0.08684150129556656,
+      "train_expected_1bp_delta_rms": 0.11599615216255188,
+      "expected_contrast_rms_ratio": 1.3357225569806417
+    },
+    "zero_shot_k562_101_loci": {
+      "activity": {
+        "mae": 1.5496060883644784,
+        "r2": -13.658889684346644,
+        "spearman": 0.44014792796946184,
+        "predicted_sd": 0.1977501661507505,
+        "measured_sd": 0.7227836726325574
+      },
+      "high_effect": {
+        "mae": 0.3481008029810273,
+        "r2": -0.036359844231369474,
+        "spearman": 0.3397326037283406,
+        "predicted_sd": 0.16810521843040935,
+        "measured_sd": 0.5215819835072697
+      },
+      "low_effect": {
+        "mae": 0.32845984797666566,
+        "r2": -0.09498687545851905,
+        "spearman": 0.3022138566418494,
+        "predicted_sd": 0.14959981012167317,
+        "measured_sd": 0.4617001939528059
+      },
+      "interaction": {
+        "mae": 0.29783696836174123,
+        "r2": -0.3495101916908038,
+        "spearman": 0.06492338739476988,
+        "predicted_sd": 0.06454382592461783,
+        "measured_sd": 0.3662289652493921
+      },
+      "utility": {
+        "mae": 0.5241524889917657,
+        "r2": -0.44918618993003767,
+        "spearman": 0.17736945552131608,
+        "predicted_sd": 0.21931431269144067,
+        "measured_sd": 0.7066693350230113
+      },
+      "parent_gap": {
+        "mean_predicted": 0.15448184267129048,
+        "mean_measured": 0.9158738462051542,
+        "mae": 0.8334020305388045,
+        "sign_agreement": 0.7821782178217822,
+        "compression_ratio": 5.9286828171383785
+      },
+      "top5_eligible": {
+        "utility": {
+          "mean": -0.3848814379778646,
+          "locus_ci95": [
+            -0.4946836374995727,
+            -0.2822231009994294
+          ],
+          "elements": 63,
+          "groups": 63
+        },
+        "restoration": {
+          "mean": 0.00900063586850015,
+          "locus_ci95": [
+            -0.06424967944695954,
+            0.07474183254239575
+          ],
+          "elements": 63,
+          "groups": 63
+        },
+        "disturbance": {
+          "mean": 0.432610475709514,
+          "locus_ci95": [
+            0.35301098259727637,
+            0.5215928267480597
+          ],
+          "elements": 63,
+          "groups": 63
+        },
+        "gap_closure": {
+          "mean": 0.04772903922472208,
+          "locus_ci95": [
+            -0.017994586466294194,
+            0.11444459225768067
+          ],
+          "elements": 63,
+          "groups": 63
+        }
+      }
+    }
+  },
+  "old_v1_epoch08_rc": {
+    "checkpoint": "results/clean-transfer-2026-11-08/pretraining/epoch-08.pt",
+    "parameter_norms": {
+      "encoder4_weight_norm": 121.59408569335938,
+      "lin1_weight_norm": 203.7515411376953,
+      "lin1_bn_running_var_mean": 13.426888465881348,
+      "branch1_weight_norm": 20.21771240234375,
+      "branch2_weight_norm": 16.260717391967773,
+      "output_weight_norm": 0.16228289902210236
+    },
+    "jensen_diagnostic": {
+      "eval_mean": 0.5525356531143188,
+      "train_dropout_mean": 0.4086512327194214,
+      "mean_jensen_shift": -0.14388439059257507,
+      "rms_jensen_shift": 0.23259179294109344,
+      "eval_1bp_delta_rms": 0.08684150129556656,
+      "train_expected_1bp_delta_rms": 0.11599615216255188,
+      "expected_contrast_rms_ratio": 1.3357225569806417
+    },
+    "zero_shot_k562_101_loci": {
+      "activity": {
+        "mae": 1.5334030606664053,
+        "r2": -13.686800825713885,
+        "spearman": 0.46080106283013816,
+        "predicted_sd": 0.1770544344061377,
+        "measured_sd": 0.7227836726325574
+      },
+      "high_effect": {
+        "mae": 0.340968265686885,
+        "r2": 0.00037852018186361485,
+        "spearman": 0.3687870777837429,
+        "predicted_sd": 0.14894736045510462,
+        "measured_sd": 0.5215819835072697
+      },
+      "low_effect": {
+        "mae": 0.32105317136438766,
+        "r2": -0.05330803783813325,
+        "spearman": 0.33005984635079344,
+        "predicted_sd": 0.13578908512424123,
+        "measured_sd": 0.4617001939528059
+      },
+      "interaction": {
+        "mae": 0.2951582293994356,
+        "r2": -0.332604726352314,
+        "spearman": 0.07960550846195107,
+        "predicted_sd": 0.04983576409297415,
+        "measured_sd": 0.3662289652493921
+      },
+      "utility": {
+        "mae": 0.5149047464722454,
+        "r2": -0.3910680495866454,
+        "spearman": 0.19542919120693478,
+        "predicted_sd": 0.20359437075434345,
+        "measured_sd": 0.7066693350230113
+      },
+      "parent_gap": {
+        "mean_predicted": 0.13177983005448143,
+        "mean_measured": 0.9158738462051542,
+        "mae": 0.846195265503213,
+        "sign_agreement": 0.7821782178217822,
+        "compression_ratio": 6.9500305610236905
+      },
+      "top5_eligible": {
+        "utility": {
+          "mean": -0.36237985565371456,
+          "locus_ci95": [
+            -0.4716316820665573,
+            -0.2571648614285219
+          ],
+          "elements": 63,
+          "groups": 63
+        },
+        "restoration": {
+          "mean": 0.06279641164407607,
+          "locus_ci95": [
+            0.007943818056937455,
+            0.1203895245463446
+          ],
+          "elements": 63,
+          "groups": 63
+        },
+        "disturbance": {
+          "mean": 0.45488155550426906,
+          "locus_ci95": [
+            0.3786428508954862,
+            0.5400432046650657
+          ],
+          "elements": 63,
+          "groups": 63
+        },
+        "gap_closure": {
+          "mean": 0.0925016963507034,
+          "locus_ci95": [
+            0.02465860877358835,
+            0.1646468798031232
+          ],
+          "elements": 63,
+          "groups": 63
+        }
+      }
+    }
+  }
+}

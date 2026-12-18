@@ -1,0 +1,108 @@
+{
+  "run_root": "/Users/xiangf/Library/Caches/coms-w4762-rescue/k562-corrected-comparison-01/evaluated",
+  "elements": 63,
+  "locus_groups": 63,
+  "seeds": [
+    4762,
+    4763,
+    4764
+  ],
+  "utility_definition": "top-five gap closure minus 1.0 times disturbance",
+  "results": {
+    "restoration": {
+      "activity": {
+        "mean": 0.044198775322661234,
+        "locus_ci95": [
+          -0.021344547855141678,
+          0.1080469554248489
+        ]
+      },
+      "aware": {
+        "mean": 0.037095521022799866,
+        "locus_ci95": [
+          -0.030462201876638877,
+          0.10322649062219044
+        ]
+      },
+      "paired_difference": -0.00710325429986136,
+      "paired_locus_ci95": [
+        -0.050489776117757595,
+        0.029651022984118387
+      ],
+      "crossed_seed_locus_ci95": [
+        -0.06029039687768734,
+        0.034967192436632516
+      ],
+      "seed_paired_differences": {
+        "4762": -0.02016756457036892,
+        "4763": -0.013305355620222411,
+        "4764": 0.012163157291007247
+      },
+      "no_edit": 0.0
+    },
+    "disturbance": {
+      "activity": {
+        "mean": 0.5140470677306728,
+        "locus_ci95": [
+          0.4293202759082079,
+          0.6079497652029785
+        ]
+      },
+      "aware": {
+        "mean": 0.5060171878763607,
+        "locus_ci95": [
+          0.43123031326485844,
+          0.5850223705744142
+        ]
+      },
+      "paired_difference": -0.008029879854312019,
+      "paired_locus_ci95": [
+        -0.042303416082172134,
+        0.024720464825196537
+      ],
+      "crossed_seed_locus_ci95": [
+        -0.06533336332905544,
+        0.04590940498229524
+      ],
+      "seed_paired_differences": {
+        "4762": 0.024226825270387862,
+        "4763": -0.04916627699184039,
+        "4764": 0.0008498121585164751
+      },
+      "no_edit": 0.0
+    },
+    "utility": {
+      "activity": {
+        "mean": -0.42060915095129214,
+        "locus_ci95": [
+          -0.5479429889877792,
+          -0.29793571754934345
+        ]
+      },
+      "aware": {
+        "mean": -0.4119970860063202,
+        "locus_ci95": [
+          -0.5251300739939325,
+          -0.3000308741987238
+        ]
+      },
+      "paired_difference": 0.008612064944971944,
+      "paired_locus_ci95": [
+        -0.04092306960568135,
+        0.05707903272494951
+      ],
+      "crossed_seed_locus_ci95": [
+        -0.06669566262479984,
+        0.0828600465378255
+      ],
+      "seed_paired_differences": {
+        "4762": -0.037928139140445086,
+        "4763": 0.045336077263253546,
+        "4764": 0.018428256712107374
+      },
+      "no_edit": 0.0
+    }
+  },
+  "source_sha256": "625f58c6a35d63d83d49758b9ec148dce226fddd3c641d69e84a071cdf04227e",
+  "interpretation": "Derived from independently validated per-locus outcomes. Intervals condition on the common upstream encoder and fitted task models, without refitting or assay-error propagation. Crossed intervals additionally resample the three fine-tuning seeds."
+}

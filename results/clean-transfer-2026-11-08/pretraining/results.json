@@ -1,0 +1,202 @@
+{
+  "protocol": {
+    "seed": 11084762,
+    "max_epochs": 12,
+    "min_epochs": 8,
+    "early_stopping_patience": 6,
+    "batch_size": 128,
+    "model": "published Malinois K562 branch, random initialization",
+    "training": "raw K562 activity, smooth L1 beta .5, AdamW lr .001 weight decay .01",
+    "augmentation": "random reverse complement of complete padded reporter, probability .5",
+    "sampling": "one shuffled visit per sequence plus one extra for activity >= .5",
+    "selection": "minimum full chromosome-validation activity loss",
+    "scheduler": "ReduceLROnPlateau factor .5 patience 2",
+    "competence_gate": "upstream chromosome validation Spearman > .5 and R2 > .25",
+    "task_data_used": "sequence identities for exclusion only; no task activities",
+    "dataset_sha256": "c908f7bd83cd28ae1fa2525ea52c9a3a0d78224c1dff8db8f1b01bd788878b0a",
+    "source_sha256": {
+      "pretrain.py": "6864c2ce6186b3905fcae7c51e61a9b1881856f4890aa444326add9df6b094a9",
+      "malinois.py": "25537263074106f7fb28701fbd114d07ea2dc9468c2781f9e8033843c3dd3b05",
+      "upstream_data.py": "c5c3784a2d82bbea93b2f273f0f0679a00fd34ae43f7fc3bde2951fc5686b34f"
+    },
+    "interpretation": "exploratory clean upstream initialization for the existing task folds"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_activity_loss": 0.5367548638213185,
+      "validation_activity_loss": 0.408281534910202,
+      "validation": {
+        "mae": 0.6012153625488281,
+        "r2": 0.29417794942855835,
+        "spearman": 0.5269409550664318,
+        "predicted_sd": 0.38968557119369507,
+        "measured_sd": 1.1424932479858398
+      },
+      "learning_rate": 0.001,
+      "wall_seconds": 223.8493580420036
+    },
+    {
+      "epoch": 2,
+      "train_activity_loss": 0.45063013436101446,
+      "validation_activity_loss": 0.4439021646976471,
+      "validation": {
+        "mae": 0.6561609506607056,
+        "r2": 0.35446733236312866,
+        "spearman": 0.5794348699753223,
+        "predicted_sd": 0.4288463890552521,
+        "measured_sd": 1.1424932479858398
+      },
+      "learning_rate": 0.001,
+      "wall_seconds": 446.66013604201726
+    },
+    {
+      "epoch": 3,
+      "train_activity_loss": 0.4004142189992587,
+      "validation_activity_loss": 0.4176005423069,
+      "validation": {
+        "mae": 0.6261302828788757,
+        "r2": 0.3997516632080078,
+        "spearman": 0.5986698840486978,
+        "predicted_sd": 0.4827248156070709,
+        "measured_sd": 1.1424932479858398
+      },
+      "learning_rate": 0.001,
+      "wall_seconds": 672.9149943749944
+    },
+    {
+      "epoch": 4,
+      "train_activity_loss": 0.36586478458643085,
+      "validation_activity_loss": 0.4294678568840027,
+      "validation": {
+        "mae": 0.640494704246521,
+        "r2": 0.3880574107170105,
+        "spearman": 0.6227507611736763,
+        "predicted_sd": 0.48134657740592957,
+        "measured_sd": 1.1424932479858398
+      },
+      "learning_rate": 0.001,
+      "wall_seconds": 899.308033792011
+    },
+    {
+      "epoch": 5,
+      "train_activity_loss": 0.31639370022746627,
+      "validation_activity_loss": 0.4100395143032074,
+      "validation": {
+        "mae": 0.6192193627357483,
+        "r2": 0.4123961925506592,
+        "spearman": 0.6353409184774371,
+        "predicted_sd": 0.4718362092971802,
+        "measured_sd": 1.1424932479858398
+      },
+      "learning_rate": 0.0005,
+      "wall_seconds": 1131.1642602500215
+    },
+    {
+      "epoch": 6,
+      "train_activity_loss": 0.29052392240957764,
+      "validation_activity_loss": 0.3986871540546417,
+      "validation": {
+        "mae": 0.6066561341285706,
+        "r2": 0.44797176122665405,
+        "spearman": 0.6425308213527412,
+        "predicted_sd": 0.5450788140296936,
+        "measured_sd": 1.1424932479858398
+      },
+      "learning_rate": 0.0005,
+      "wall_seconds": 1357.7067968750198
+    },
+    {
+      "epoch": 7,
+      "train_activity_loss": 0.2732827043009877,
+      "validation_activity_loss": 0.4019230008125305,
+      "validation": {
+        "mae": 0.6110503673553467,
+        "r2": 0.4501163363456726,
+        "spearman": 0.6406603222723819,
+        "predicted_sd": 0.5596146583557129,
+        "measured_sd": 1.1424932479858398
+      },
+      "learning_rate": 0.0005,
+      "wall_seconds": 1607.138474959007
+    },
+    {
+      "epoch": 8,
+      "train_activity_loss": 0.2612502900514195,
+      "validation_activity_loss": 0.37435382604599,
+      "validation": {
+        "mae": 0.5768288373947144,
+        "r2": 0.46289312839508057,
+        "spearman": 0.6412082382216823,
+        "predicted_sd": 0.5363985896110535,
+        "measured_sd": 1.1424932479858398
+      },
+      "learning_rate": 0.0005,
+      "wall_seconds": 1874.1832824170124
+    },
+    {
+      "epoch": 9,
+      "train_activity_loss": 0.2509785977216257,
+      "validation_activity_loss": 0.37771347165107727,
+      "validation": {
+        "mae": 0.5818069577217102,
+        "r2": 0.4697032570838928,
+        "spearman": 0.6378862254037392,
+        "predicted_sd": 0.5518307089805603,
+        "measured_sd": 1.1424932479858398
+      },
+      "learning_rate": 0.0005,
+      "wall_seconds": 2137.928722959012
+    },
+    {
+      "epoch": 10,
+      "train_activity_loss": 0.24282987296559297,
+      "validation_activity_loss": 0.3799605071544647,
+      "validation": {
+        "mae": 0.5837870240211487,
+        "r2": 0.4636217951774597,
+        "spearman": 0.6432367445353441,
+        "predicted_sd": 0.5622140169143677,
+        "measured_sd": 1.1424932479858398
+      },
+      "learning_rate": 0.0005,
+      "wall_seconds": 2403.6766165000154
+    },
+    {
+      "epoch": 11,
+      "train_activity_loss": 0.23468797497270172,
+      "validation_activity_loss": 0.38885876536369324,
+      "validation": {
+        "mae": 0.5947772264480591,
+        "r2": 0.468805193901062,
+        "spearman": 0.6369886240488081,
+        "predicted_sd": 0.6054812073707581,
+        "measured_sd": 1.1424932479858398
+      },
+      "learning_rate": 0.0005,
+      "wall_seconds": 2648.162193334021
+    },
+    {
+      "epoch": 12,
+      "train_activity_loss": 0.2113791552924138,
+      "validation_activity_loss": 0.39572206139564514,
+      "validation": {
+        "mae": 0.6046553254127502,
+        "r2": 0.46971964836120605,
+        "spearman": 0.6419159600157599,
+        "predicted_sd": 0.6051570177078247,
+        "measured_sd": 1.1424932479858398
+      },
+      "learning_rate": 0.00025,
+      "wall_seconds": 2877.1765650419984
+    }
+  ],
+  "selected_epoch": 8,
+  "selected_checkpoint": "epoch-08.pt",
+  "checkpoint_sha256": "06b5949c61d0b2a6bac8a20147755ca9db96f8c33d29a84ab65fd79db3620f03",
+  "train_sequences": 608234,
+  "validation_sequences": 61316,
+  "examples_per_augmented_epoch": 808426,
+  "competence_gate_pass": true,
+  "wall_seconds": 2877.1848030840047
+}

@@ -1,0 +1,61 @@
+{
+  "protocol": "clean-transfer-v3-multitask-encoder-rc-mean",
+  "created_utc": "2026-12-05T12:22:50.763227+00:00",
+  "fold": 1,
+  "training_seed": 4764,
+  "arms": [
+    "activity",
+    "aware",
+    "aware_resolved15"
+  ],
+  "split_sha256": "2dd0151376540ddf9d35633d562b3e9431cbbcfd6e1bd6c266bfb9bcd0a3bf70",
+  "partitions": {
+    "test": 20,
+    "train": 64,
+    "validation": 17
+  },
+  "quartets_sha256": "85716d37f8a61490099c0d70875d833bd7ad3c3fb05161e91eea4a778ce1b21e",
+  "initializer_checkpoint": "/Users/xiangf/Library/Caches/coms-w4762-rescue/clean-pretrain-v2-2026-12-05/k562-epoch-26.pt",
+  "initializer_sha256": "c6294d7f8fcd6d0af328ee110e68379699c79caa5812169bb2cbf3b187b66d92",
+  "upstream_dataset_sha256": "6f848283c0613e53526ad9cde7882dea26ac42affb6faf08a403665b2830e5cf",
+  "sweeps_per_trial": 1,
+  "learning_rate_trials": [
+    3e-05,
+    0.0001
+  ],
+  "lr_schedule": "matched_cosine_decay_to_10pct_no_early_stopping",
+  "weight_decay": 0.01,
+  "dropout_scale": 0.0,
+  "orientation_policy": "rc_mean",
+  "uniform_regression_edits_per_locus": 8,
+  "uniform_reliable_pairs_per_locus": 2,
+  "uniform_resolved_edits_per_locus": 4,
+  "matched_arm_inputs": true,
+  "loci_per_batch": 8,
+  "sequences_per_locus": 34,
+  "primary_selection": "maximum validation top-five utility; activity loss breaks ties",
+  "sensitivity_selection": "minimum validation smooth-L1 activity loss",
+  "zero_step_checkpoint": true,
+  "batchnorm": "running statistics frozen; affine trainable",
+  "aware_weights": [
+    0.5,
+    0.5,
+    0.25
+  ],
+  "preference_temperature": 0.5,
+  "invvar_tau": 0.05,
+  "utility_penalty": 1.0,
+  "minimum_measured_gap": 0.25,
+  "top_k": 5,
+  "interpretation": "Exploratory follow-up using decontaminated multi-task Malinois v2 encoder on previously examined outer K562 folds",
+  "source_sha256": {
+    "transfer_v3.py": "24bb40f4fbb5c98c9b0c980ff4ed4b1f17a0693d0244b866c36a04b786a2dbe0",
+    "objective_v3.py": "71f4ab0cc2b0e3ddcd0750bd106c206eb4762aaae50f4647e8ecd6b0786e0609",
+    "development_model.py": "6cebf9ceb64f484e552ffa3b5dd6bcf53c5f89cbef6566b32fa9c62400a03242",
+    "objective_v2.py": "5df5c83b5fe865425892bb986c71876af6424f87f798e7dc2c7e1405ad74e6e6",
+    "objective.py": "bb95778823d2a366be8b219070111720ff9adf17458bed407bc87199b13b3e4a",
+    "malinois.py": "25537263074106f7fb28701fbd114d07ea2dc9468c2781f9e8033843c3dd3b05",
+    "pilot.py": "23b39f2001d0fba26221aad2f74abdce061ff315483b64b3dcfd5717b628adf7",
+    "pretrain_v2.py": "641b9419f7019319431fc73bd8b77ad1acd65c1b1404361fea5da923e3bacd76"
+  }
+}

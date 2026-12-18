@@ -1,0 +1,127 @@
+{
+  "k562_dense": {
+    "cases": 218,
+    "zero_dna_parents": [
+      {
+        "case": "d052",
+        "locus": "15:65714008:C:G:wC",
+        "group": "15:65714008:C:G:wC",
+        "role": "evaluation",
+        "half": "even",
+        "bin": 0,
+        "ref_dna": 0,
+        "alt_dna": 31,
+        "ref_rna": 24,
+        "alt_rna": 124
+      }
+    ],
+    "zero_dna_edit_case_roles": 40,
+    "zero_dna_edits_nominated_by_any_policy": [
+      {
+        "case": "d009",
+        "locus": "11:61595564:C:T:wC",
+        "role": "discovery",
+        "policy": "full_screen",
+        "rows": [
+          2954
+        ]
+      },
+      {
+        "case": "d052",
+        "locus": "15:65714008:C:G:wC",
+        "role": "evaluation",
+        "policy": "full_screen",
+        "rows": [
+          14165,
+          14253
+        ]
+      },
+      {
+        "case": "d091",
+        "locus": "19:44488352:G:A:wC",
+        "role": "evaluation",
+        "policy": "full_screen",
+        "rows": [
+          26823
+        ]
+      },
+      {
+        "case": "d165",
+        "locus": "5:138775301:C:T:wC",
+        "role": "discovery",
+        "policy": "aware_direct5",
+        "rows": [
+          44909
+        ]
+      },
+      {
+        "case": "d166",
+        "locus": "5:138775301:C:T:wC",
+        "role": "evaluation",
+        "policy": "aware_direct5",
+        "rows": [
+          44909
+        ]
+      },
+      {
+        "case": "d167",
+        "locus": "5:138775301:C:T:wC",
+        "role": "discovery",
+        "policy": "aware_direct5",
+        "rows": [
+          44909
+        ]
+      },
+      {
+        "case": "d168",
+        "locus": "5:138775301:C:T:wC",
+        "role": "evaluation",
+        "policy": "aware_direct5",
+        "rows": [
+          44909
+        ]
+      }
+    ],
+    "eval_gap_reversals": [
+      {
+        "case": "d052",
+        "locus": "15:65714008:C:G:wC",
+        "group": "15:65714008:C:G:wC",
+        "eval_gap": -4.07995963777553
+      },
+      {
+        "case": "d078",
+        "locus": "18:56084054:T:C:wC",
+        "group": "18:56084054:T:C:wC",
+        "eval_gap": -0.248925370818877
+      }
+    ],
+    "eval_gap_reversal_count": 2,
+    "eval_gap_reversal_rate": 0.009174311926605505
+  },
+  "hepg2_dense": {
+    "cases": 178,
+    "zero_dna_parents": [],
+    "zero_dna_edit_case_roles": 21,
+    "eval_gap_reversals": [],
+    "eval_gap_reversal_count": 0,
+    "eval_gap_reversal_rate": 0.0
+  },
+  "k562_reserved": {
+    "cases": 56,
+    "zero_dna_parents": [],
+    "zero_dna_edits": [
+      {
+        "case": "d046",
+        "locus": "1:86174772:T:C:wC:Alt_1:86174814:T:C",
+        "role": "evaluation",
+        "half": "odd",
+        "bin": 0,
+        "rows": [
+          2492
+        ]
+      }
+    ],
+    "zero_dna_edits_nominated": []
+  }
+}

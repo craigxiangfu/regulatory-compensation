@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-05T12:09:39.875858+00:00",
+  "files": {
+    "settings.json": "7b974e58c934dcd56152658096f7238998c6d090d16eafa01e3fce5becc8b18a",
+    "training.json": "16de776be6a46ebd7fb303d34e26f5b4eb1b7cba7925ba0cdb7e7ebd64a01107",
+    "training.log": "e131491cead491d8a72c75bef625a8171947d938cef9d38b7d73bdac55e7d467",
+    "activity-activity.pt": "cb02de33a3d9fb3db5b0537e8030f8c84bbe7e9d59f84bbe0448b45bcbdb8a6f",
+    "activity-utility.pt": "cb02de33a3d9fb3db5b0537e8030f8c84bbe7e9d59f84bbe0448b45bcbdb8a6f",
+    "aware-activity.pt": "dab33d062c667c11b25f58a88ca589483ed960ae8ef97473e5e3b2b4a53d06b9",
+    "aware-utility.pt": "2ec4c6848b29b02725dd52ace00bf94f4ffaad8f93c0334eb2b538a0bf115bb7",
+    "aware_resolved15-activity.pt": "950912e6ebe19695e45b2ac2daee62da6d7782cbdfdc48da37a524ed0621a2ee",
+    "aware_resolved15-utility.pt": "ebdf4d8b1fb10a944f22fa9ae9a1d7027e6f3d00dc15afcdf8c0dd71f351105c",
+    "activity-activity-val-predictions.tsv.gz": "df1af68c7d47977757dc2f1301d7f76a91c8ee7d57e2cdc2219a04888d3c47a7",
+    "activity-utility-val-predictions.tsv.gz": "4960c7981862bb33c56a91ff86fab4ec9eb03b8fe12b46f68df6628778f982ed",
+    "aware-activity-val-predictions.tsv.gz": "37baabf4dd2dd08d17edae514e23e8698b53747ebe681597790795b1c80dbeac",
+    "aware-utility-val-predictions.tsv.gz": "a2434df16eaa94ecd579a81c2fd4a5feb3ed9966d63ef5b3acffd44d829d75ee",
+    "aware_resolved15-activity-val-predictions.tsv.gz": "813cac707aed9633993a7e84784c9bd8f6ca3734c9d79b4c36d3a9b4b47e1332",
+    "aware_resolved15-utility-val-predictions.tsv.gz": "39acbfb77260dd7773fed86dfb7bfc4212e5fc239f6f94337aedb9c7693a1b84"
+  }
+}
